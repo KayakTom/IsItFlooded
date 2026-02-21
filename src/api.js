@@ -4,7 +4,6 @@ const flood_warning_api_url = "https://environment.data.gov.uk/flood-monitoring/
 export async function floodWarningData(){
     return await fetch(flood_warning_api_url)
     .then(response => {return response.json()})
-    
 }
 
 // HOW TO RUN A NODE SERVER WITH MUTLIPLE FILES

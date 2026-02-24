@@ -1,4 +1,5 @@
 const flood_warning_api_url = "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/";
+const stationsURL = "https://environment.data.gov.uk/flood-monitoring/id/stations/";
 // This uses Environment Agency flood and river level data from the real-time data API (Beta)
 
 export async function floodWarningData(){
@@ -6,6 +7,7 @@ export async function floodWarningData(){
     .then(response => {return response.json()})
 }
 
-// HOW TO RUN A NODE SERVER WITH MUTLIPLE FILES
-// INCLUDE API AND DATABASE FILES
-// DO THROUGH SIMILAR WAY TO USING PACKAGES
+export async function stationData() {
+    return await fetch(stationsURL)
+    .then(response => {return response.json()})
+};

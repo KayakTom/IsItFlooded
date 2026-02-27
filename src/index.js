@@ -13,8 +13,6 @@ const fs = require("fs");
 const Database = require("better-sqlite3");
 const db = new Database('IIFStationData.db');
 
-const floodWarningOutputFilepath = "warning_data.json"
-
 const { Server } = require("socket.io");
 const server = http.createServer(app);
 const io = new Server(server, {
@@ -44,12 +42,24 @@ function connected(socket){
 }
 
 function floodWarnings(){
+    const floodWarningOutputFilepath = "flood_warning_data/warning_data.json"
+    const floodAreaOutputFilepath = "flood_warning_data/area_data.json"
+
     API.floodWarningData()
     .then(function(data) {
         fs.writeFile(floodWarningOutputFilepath, JSON.stringify(data["items"], null, 4), 'utf-8', () => {
             console.log(`Data written to ${floodWarningOutputFilepath} as JSON`)
         })
     });
+
+    API.floodAreaData()
+    .then(function(data) {
+        fs.writeFile(floodWarningOutputFilepath, JSON.stringify(data["items"], null, 4), 'utf-8', () => {
+            console.log(`Data written to ${floodAreaOutputFilepath} as JSON`)
+        })
+    });
+
+
 }
 
 function database(){

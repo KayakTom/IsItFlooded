@@ -1,5 +1,6 @@
-const flood_warning_api_url = "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/";
-const stationsURL = "https://environment.data.gov.uk/flood-monitoring/id/stations/";
+const flood_warning_api_url = "https://environment.data.gov.uk/flood-monitoring/id/floods/";
+const flood_area_api_url = "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/";
+const flood_stations_url = "https://environment.data.gov.uk/flood-monitoring/id/stations/";
 // This uses Environment Agency flood and river level data from the real-time data API (Beta)
 
 export async function floodWarningData(){
@@ -7,7 +8,12 @@ export async function floodWarningData(){
     .then(response => {return response.json()})
 }
 
+export async function floodAreaData(){
+    return await fetch(flood_area_api_url)
+    .then(response => {return response.json()})
+}
+
 export async function stationData() {
-    return await fetch(stationsURL)
+    return await fetch(flood_stations_url)
     .then(response => {return response.json()})
 };

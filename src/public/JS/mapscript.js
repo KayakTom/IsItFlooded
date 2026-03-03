@@ -13,8 +13,27 @@ const popup = new maplibregl.Popup({offset: 40}).setText(
     'Example for site information. Could possibly add hyperlinks here for other pages.'
 );
 
+const imgLow = document.createElement("Img");
+imgLow.alt = "Low Severity Flood Warning";
+imgLow.src = "Images/Icon low.png";
+imgLow.width = "50";
+imgLow.height = "75";
+
+const imgMed = document.createElement("Img");
+imgMed.alt = "Low Severity Flood Warning";
+imgMed.src = "Images/Icon medium.png";
+imgMed.width = "50";
+imgMed.height = "75";
+
+const imgSev = document.createElement("Img");
+imgSev.alt = "Low Severity Flood Warning";
+imgSev.src = "Images/Icon severe.png";
+imgSev.width = "50";
+imgSev.height = "75";
+
 const marker = new maplibregl.Marker({
-    color: "#FF0000"
+    element: imgLow,
+    offset: [0, -4]
     })
     .setLngLat([-2.82761929994521, 54.057922455571074])
 	.setPopup(popup) // sets a popup on this marker

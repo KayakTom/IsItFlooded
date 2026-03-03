@@ -13,18 +13,23 @@ const popup = new maplibregl.Popup({offset: 40}).setText(
     'Example for site information. Could possibly add hyperlinks here for other pages.'
 );
 
+// Access the severities and long/lats if the warnings to place on markers
+
+// Creates the low marker image element
 const imgLow = document.createElement("Img");
 imgLow.alt = "Low Severity Flood Warning";
 imgLow.src = "Images/Icon low.png";
 imgLow.width = "50";
 imgLow.height = "75";
 
+// Creates the medium marker image element
 const imgMed = document.createElement("Img");
 imgMed.alt = "Low Severity Flood Warning";
 imgMed.src = "Images/Icon medium.png";
 imgMed.width = "50";
 imgMed.height = "75";
 
+// Creates the severe marker image element
 const imgSev = document.createElement("Img");
 imgSev.alt = "Low Severity Flood Warning";
 imgSev.src = "Images/Icon severe.png";

@@ -1,80 +1,33 @@
 'use strict';
 
-// create a new db and confine it to memory for now: it wont exist after the program stops running. We can write to a file later. 
+const { createSchema } = require("./database/schema");
+const { createStationRepository } = require("./database/station_repository");
+const { cleanString } = require("./database/services/string_cleaner");
 
-// it wont be on by default otherwise (Only needs to be run on initial database setup):
-function defaultRunning(){
-    db.exec(`PRAGMA foreign_keys = ON;`);
+async function main(db, api) {
+    console.log(`Initialising schema...`);
+    createSchema(db);
+    console.log(`DONE`);
 
-    db.exec(`
-        CREATE TABLE station (
-        reference TEXT PRIMARY KEY,
-        label TEXT,
-        river_name TEXT,
-        latitude REAL NOT NULL,
-        longitude REAL NOT NULL
-        );
-    `);
+    const stationRepo = createStationRepository(db);
 
-    db.exec(`
-        CREATE TABLE reading (
-        station_reference TEXT NOT NULL,
-        timestamp TEXT NOT NULL,
-        value REAL NOT NULL,
-        PRIMARY KEY(station_reference, timestamp),
-        FOREIGN KEY(station_reference)
-            REFERENCES station(reference)
-            ON DELETE CASCADE
-        );
-    `);
-}
+    console.log(`Loading station data from API...`);
+    const data = await api.stationData();
+    console.log(`DONE`);
 
-// clean input strings received from api
-function cleanString(value) {
-    if (value == null) return null;
-    if (Array.isArray(value)) return value.join(", ");
-    return String(value);
-};
-
-function insertStations(db, stationData) {
-    console.log("WORKING")
-    const stations = stationData.items
-    const insert = db.prepare(`
-        INSERT OR IGNORE INTO station
-        (reference, label, river_name, latitude, longitude)
-        VALUES (?, ?, ?, ?, ?);
-    `);
-
-    stations.forEach(station => {
-        if (!station.stationReference || !station.lat || !station.long) {
-            return; // skip invalid station
-        };
-        
-        insert.run(
-            cleanString(station.stationReference),
-            cleanString(station.label),
-            cleanString(station.riverName),
-            station.lat ? parseFloat(station.lat) : null,
-            station.long ? parseFloat(station.long) : null
-        );
-    });
-}
-
-export async function main(db, api) {
-
-    await api.stationData()
-    .then(function(data) {
-        insertStations(db, data);
-    });
-
-    console.log(`Loading station data into DB. Please wait...`)
+    const stations = data.items.map(item => ({
+        reference: cleanString(item.stationReference),
+        label: cleanString(item.label),
+        river_name: cleanString(item.river_name),
+        latitude: parseFloat(item.lat),
+        longitude: parseFloat(item.long)
+    }));
     
+    console.log(`Loading processed station data to database...`);
+    stationRepo.insertMany(stations);
+    console.log(`DONE`);
 
-    const testQuery = db.prepare(`
-    SELECT * FROM station ORDER BY river_name DESC LIMIT 5;
-    `);
-
-    console.log(testQuery.all());
+    console.log(stationRepo.getByReference("1491TH"));
 }
 
-// main().catch(console.error);
+module.exports = { main };

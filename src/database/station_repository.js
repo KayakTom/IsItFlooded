@@ -20,11 +20,15 @@ function createStationRepository(db) {
     }
 
     // sqlite likes transactions when inserting many, it is better for performance and eliminates mis-writes.
-    const insertMany = db.transaction((stations) => {
+    const insertManyTransaction = db.transaction((stations) => {
         for (const station of stations) {
             insertStation(station);
         }
     });
+
+    function insertMany(stations) {
+        insertManyTransaction(stations);
+    }
 
     function getByReference(reference) {
         return db.prepare(`

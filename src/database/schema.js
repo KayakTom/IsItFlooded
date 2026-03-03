@@ -1,6 +1,8 @@
 // this module is in charge of creating the schema. It should probably only be run once.
 
 function createSchema(db) {
+    db.exec(`PRAGMA foreign_keys = ON;`);
+
     db.exec(`
         CREATE TABLE IF NOT EXISTS station (
             reference TEXT PRIMARY KEY,

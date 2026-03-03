@@ -24,7 +24,7 @@ async function main(db, api) {
     const stations = data.items.map(item => ({
         reference: cleanString(item.stationReference),
         label: cleanString(item.label),
-        river_name: cleanString(item.river_name),
+        river_name: cleanString(item.riverName),
         latitude: parseFloat(item.lat),
         longitude: parseFloat(item.long)
     }));
@@ -35,7 +35,7 @@ async function main(db, api) {
     stationRepo.insertMany(stations);
     console.log(`DONE`);
 
-    console.log(stationRepo.getByReference("1491TH"));
+    console.log(stationRepo.getByReference("F1906"));
 }
 
 module.exports = { main };

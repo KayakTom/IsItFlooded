@@ -8,7 +8,7 @@ const express = require("express");
 const http = require("http");
 
 const app = express();
-const fs = require("fs");
+const fs = require("fs").promises;
 
 const Database = require("better-sqlite3");
 const db = new Database('IIFStationData.db');
@@ -37,29 +37,93 @@ function connected(socket){
     
     console.log(socket.id, "has connected");
 
-    floodWarnings();
-    database();
+    
+    extractFloodData();
+    // database();
+
+    // Extract warning IDs, severity, longitude and latitude from JSON files
+    // Send that specific information to client side (mapscript.js)
+    // socket.emit()
 }
 
-function floodWarnings(){
-    const floodWarningOutputFilepath = "flood_warning_data/warning_data.json"
-    const floodAreaOutputFilepath = "flood_warning_data/area_data.json"
+async function floodWarnings(){
+    const floodWarningOutputFilepath = "flood_warning_data/warning_data.json";
+    const floodAreaOutputFilepath = "flood_warning_data/area_data.json";
 
-    API.floodWarningData()
+    await API.floodWarningData()
     .then(function(data) {
-        fs.writeFile(floodWarningOutputFilepath, JSON.stringify(data["items"], null, 4), 'utf-8', () => {
-            console.log(`Data written to ${floodWarningOutputFilepath} as JSON`)
-        })
-    });
-
-    API.floodAreaData()
+        try{
+            fs.writeFile(floodWarningOutputFilepath, JSON.stringify(data["items"], null, 4), 'utf-8');
+            console.log(`Data written to ${floodWarningOutputFilepath} as JSON`);
+        }
+        catch (e){
+            console.log("Error writing to JSON", e);
+        }
+    })
+    await API.floodAreaData()
     .then(function(data) {
-        fs.writeFile(floodWarningOutputFilepath, JSON.stringify(data["items"], null, 4), 'utf-8', () => {
-            console.log(`Data written to ${floodAreaOutputFilepath} as JSON`)
-        })
+        try{
+            fs.writeFile(floodAreaOutputFilepath, JSON.stringify(data["items"], null, 4), 'utf-8');
+            console.log(`Data written to ${floodAreaOutputFilepath} as JSON`);
+        }
+        catch (e){
+            console.log("Error writing to JSON", e);
+        }
     });
+    
+}
 
+async function extractFloodData(){
+    const floodWarningOutputFilepath = "flood_warning_data/warning_data.json";
+    const floodAreaOutputFilepath = "flood_warning_data/area_data.json";
+    let warningData, areaData, floodData = [];
 
+    await floodWarnings();
+
+    const rawWarningData = await fs.readFile(floodWarningOutputFilepath, 'utf-8');
+    console.log("Warning data read");
+
+    try {
+        warningData = JSON.parse(rawWarningData);
+        console.log("Parse Successful")
+    }
+    catch (e){
+        console.log("Parsing Error, going to retry... ");
+        const rawWarningData = await fs.readFile(floodWarningOutputFilepath, 'utf-8');
+        await new Promise(res => setTimeout(res, 50));
+        warningData = JSON.parse(rawWarningData);
+    }
+
+    const rawAreaData = await fs.readFile(floodAreaOutputFilepath, 'utf-8');
+    console.log("Area data read");
+    try {
+        areaData = JSON.parse(rawAreaData);
+        console.log("Parse Successful")
+    }
+    catch (e){
+        console.log("Parsing Error, going to retry... ");
+        const rawAreaData = await fs.readFile(floodAreaOutputFilepath, 'utf-8');
+        await new Promise(res => setTimeout(res, 50));
+        areaData = JSON.parse(rawAreaData);
+    }
+
+    // Loops through and compares the warning and flood area IDs and if there is ones that are the same, it places the data in the format for the data variable
+    for (let i = 0; i < warningData.length; i++){
+        for (let j = 0; j < areaData.length; j++){
+            if (warningData[i].floodAreaID == areaData[j].fwdCode){
+                let data = {
+                    id: warningData[i].floodAreaID,
+                    longitude: areaData[j].long,
+                    latitude: areaData[j].lat,
+                    severity: warningData[i].severityLevel,
+                }
+                floodData.push(data);
+                console.log(floodData);
+            }
+        }
+    }
+
+    // return floodData
 }
 
 function database(){

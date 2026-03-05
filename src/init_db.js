@@ -9,7 +9,7 @@
 //          along the line I'll add SQL-safe convenience functions for the database for getting latest reading by station, getting stations by river etc.
 
 const { createSchema } = require("./database/schema");
-const { createStationRepository } = require("./database/station_repository");
+const { createStationRepository } = require("./database/repositories/station");
 const { cleanString } = require("./database/services/string_cleaner");
 
 async function main(db, api) {

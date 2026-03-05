@@ -3,14 +3,14 @@
 
 function createStationRepository(db) {
 
-    const insert = db.prepare(`
+    const insertStatement = db.prepare(`
         INSERT OR IGNORE INTO station
         (reference, label, river_name, latitude, longitude)
         VALUES (?, ?, ?, ?, ?);
     `);
 
-    function insertStation(station) {
-        insert.run(
+    function insert(station) {
+        insertStatement.run(
             station.reference,
             station.label,
             station.river_name,
@@ -19,10 +19,11 @@ function createStationRepository(db) {
         );
     }
 
-    // sqlite likes transactions when inserting many, it is better for performance and eliminates mis-writes.
+    // sqlite likes prepared transactions when inserting many
+    // it is better for performance and eliminates mis-writes.
     const insertManyTransaction = db.transaction((stations) => {
         for (const station of stations) {
-            insertStation(station);
+            insert(station);
         }
     });
 
@@ -43,7 +44,7 @@ function createStationRepository(db) {
     }
 
     return {
-        insertStation,
+        insert,
         insertMany,
         getByReference,
         getAll

@@ -10,14 +10,15 @@
 
 const { createSchema } = require("./database/schema");
 const { createStationRepository } = require("./database/repositories/station");
+const { createReadingRepository } = require("./database/repositories/reading");
 const { cleanString } = require("./database/services/string_cleaner");
 
 async function main(db, api) {
     createSchema(db);
 
-    const data = await api.stationData();
+    const stationData = await api.stationData();
 
-    const stations = data.items.map(item => ({
+    const stations = stationData.items.map(item => ({
         reference: cleanString(item.stationReference),
         label: cleanString(item.label),
         river_name: cleanString(item.riverName),

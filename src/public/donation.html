@@ -1,0 +1,57 @@
+<html>
+    <head>
+        <meta property="og:description" content="Use extrusions to display buildings' height in 3D." />
+        <meta charset='utf-8'>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        
+        <title>Flood Risk Management</title>
+        <link rel="stylesheet" href="CSS/donationstyle.css">
+    </head>
+    <body>
+        <div class="header">
+            <img src="Images/logo.png" class="logo"></img>
+            <ul class="navigation">
+                <li><a href="main.html">Home</a></li>
+                <li><a href="map.html">Map</a></li>
+                <li><a href="#" class="active">Donate</a></li>
+                <li><a href="risk.html">Flood Risk Management</a></li>
+            </ul>
+        </div>
+        <div class="donation A">
+            <div class="icons">
+                <img src="Images/rescue_uk.png" class="image" onclick="go_rescue()"></img>
+                <button class="donorInfo" onclick="open_modal('rescue')">Go Donate</a></button>
+            </div>
+            <div class="text">
+                <h1>Rescue International</h2>
+                <p>Information about this donor</p>
+            </div>
+        </div>
+        <div class="donation B">
+            <div class="text">
+                <h1>British Red Cross</h2>
+                <p>Information about this donor</p>
+            </div>
+            <div class="icons">
+                <img src="Images/RedCross.jpeg" class="image" onclick="go_redcross()"></img>
+                <button class="donorInfo" onclick="open_modal('redcross')">Go Donate</a></button>
+            </div>
+        </div>
+        <div class="donation C">
+            <div class="icons">
+                <img src="Images/cafod.jpg" class="image" onclick="go_cafod()"></img>
+                <button class="donorInfo" onclick="open_modal('cafod')">Go Donate</a></button>
+            </div>
+            <div class="text">
+                <h1>CAFOD</h2>
+                <p>Information about this donor</p>
+            </div>
+        </div>
+
+        <div class="modal">
+            <a class="close" onclick="close_modal()">&times;</a>
+            <iframe id="changeable"></iframe>
+        </div>
+        <script src="JS/donation.js"></script>
+    </body>
+</html>

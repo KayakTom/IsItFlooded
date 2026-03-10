@@ -32,18 +32,19 @@ server.listen(PORT, () => {
     console.log(`CORS-enabled web server is listening on port ${PORT}`);
 });
 
-function connected(socket){
+async function connected(socket){
     connections.push(socket.id);
     
     console.log(socket.id, "has connected");
 
     
-    extractFloodData();
+    let sendData = await extractFloodData();
+    console.log(sendData);
     // database();
 
     // Extract warning IDs, severity, longitude and latitude from JSON files
     // Send that specific information to client side (mapscript.js)
-    // socket.emit()
+    socket.emit("warnings", sendData);
 }
 
 async function floodWarnings(){
@@ -108,6 +109,7 @@ async function extractFloodData(){
     }
 
     // Loops through and compares the warning and flood area IDs and if there is ones that are the same, it places the data in the format for the data variable
+    // Not all flood warnings are acquired as not all have an area data, therefore need to figure out how to get those longs and lats that don't have area data
     for (let i = 0; i < warningData.length; i++){
         for (let j = 0; j < areaData.length; j++){
             if (warningData[i].floodAreaID == areaData[j].fwdCode){
@@ -118,12 +120,11 @@ async function extractFloodData(){
                     severity: warningData[i].severityLevel,
                 }
                 floodData.push(data);
-                console.log(floodData);
             }
         }
     }
 
-    // return floodData
+    return floodData;
 }
 
 function database(){

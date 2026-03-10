@@ -1,7 +1,9 @@
+let markers = [];
+
 let map = new maplibregl.Map({
       style: `https://tiles.openfreemap.org/styles/bright`, //bright, positron
-      center: [-2.8056440996515373, 54.051615258697815],
-      zoom: 12.5,
+      center: [-2.54204416515, 54.0021959912], 
+      zoom: 5.5,
       pitch: 45,
       bearing: -17.6,
       container: 'map',
@@ -13,54 +15,74 @@ const popup = new maplibregl.Popup({offset: 40}).setText(
     'Example for site information. Could possibly add hyperlinks here for other pages.'
 );
 
-// Access the severities and long/lats if the warnings to place on markers
+// Only one marker truly displayed on map, not all of them
+function markerCreation(markerData){
+    markers = [];
+    let markerIcon;
 
-// Creates the low marker image element
-const imgLow = document.createElement("Img");
-imgLow.alt = "Low Severity Flood Warning";
-imgLow.src = "Images/Icon low.png";
-imgLow.width = "50";
-imgLow.height = "75";
+    for (let i = 0; i < markerData.length; i++){
+        console.log(i);
+        console.log(markerData[i].severity);
+        switch(markerData[i].severity){
+            case 1: 
+                // Creates the severe marker image element
+                const imgSev = document.createElement("Img");
+                imgSev.alt = "Low Severity Flood Warning";
+                imgSev.src = "Images/Icon severe.png";
+                imgSev.width = "50";
+                imgSev.height = "75";
+                markerIcon = imgSev;
+                break;
+                
+            case 2: 
+                // Creates the medium marker image element
+                const imgMed = document.createElement("Img");
+                imgMed.alt = "Low Severity Flood Warning";
+                imgMed.src = "Images/Icon medium.png";
+                imgMed.width = "50";
+                imgMed.height = "75";
+                markerIcon = imgMed;
+                break;
 
-// Creates the medium marker image element
-const imgMed = document.createElement("Img");
-imgMed.alt = "Low Severity Flood Warning";
-imgMed.src = "Images/Icon medium.png";
-imgMed.width = "50";
-imgMed.height = "75";
+            case 3: 
+                // Creates the low marker image element
+                const imgLow = document.createElement("Img");
+                imgLow.alt = "Low Severity Flood Warning";
+                imgLow.src = "Images/Icon low.png";
+                imgLow.width = "50";
+                imgLow.height = "75";
+                markerIcon = imgLow;
+                break;
+        }
+        const newMarker = new maplibregl.Marker({
+            element: markerIcon,
+            offset: [0, -4]
+        })
+        .setLngLat([markerData[i].longitude, markerData[i].latitude])
+        .setPopup(popup)
+        .addTo(map);
 
-// Creates the severe marker image element
-const imgSev = document.createElement("Img");
-imgSev.alt = "Low Severity Flood Warning";
-imgSev.src = "Images/Icon severe.png";
-imgSev.width = "50";
-imgSev.height = "75";
-
-/*const marker = new maplibregl.Marker({
-    element: imgLow,
-    offset: [0, -4]*/
-
-const el = document.createElement('div');
-el.className = 'marker';
-el.style.backgroundImage = "url('icons/severe.png')";
-el.style.backgroundSize = "cover";
-el.style.width = '50px';
-el.style.height = '50px';
-const marker = new maplibregl.Marker({
-    //color: "#FF0000"
-    element : el
-    })
-    .setLngLat([-2.82761929994521, 54.057922455571074])
-	.setPopup(popup) // sets a popup on this marker
-    .addTo(map);
-function flyhere() {
-    let lngLat = marker.getLngLat();
-    map.flyTo({
-        center: [lngLat.lng, lngLat.lat],
-        essential: true
-    });
+        markers.push(newMarker);
+    }
 }
-marker.on('click', flyhere);
+
+// const marker = new maplibregl.Marker({
+//     element: imgLow
+//     })
+//     .setLngLat([-2.82761929994521, 54.057922455571074])
+// 	.setPopup(popup) // sets a popup on this marker
+//     .addTo(map);
+
+// Look into this as not working...
+// function flyhere() {
+//     let lngLat = marker.getLngLat();
+//     map.flyTo({
+//         center: [lngLat.lng, lngLat.lat],
+//         essential: true
+//     });
+// }
+
+// marker.on('click', flyhere);
 
 // The 'building' layer in the streets vector source contains building-height
 // data from OpenStreetMap.

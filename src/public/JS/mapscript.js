@@ -1,5 +1,5 @@
-//finished donation page info, added links to flood risk info, added satellite style
-//added search bar (only works with 2 locations, needs to check for locations in database)
+//fixed modal and cross colour on donation page, red cross hyperlink since iframe won't work, floodline numbers, map search
+//city csv from https://simplemaps.com/data/uk-cities
 let satelliteStyle = {
             "version": 8,
             "sources": {
@@ -22,7 +22,7 @@ let markers = [];
 
 let map = new maplibregl.Map({
       style: `https://tiles.openfreemap.org/styles/bright`, //bright, positron
-      center: [-2.7992930453615545, 54.0449047526189], 
+      center: [-2.8014, 54.0489], 
       zoom: 15, //5.5
       pitch: 45,
       bearing: -17.6,
@@ -257,6 +257,24 @@ map.on('load', () => {
     );
 });
 
+function addstufftoMap(){
+    // add a clustered GeoJSON source for a sample set of earthquakes
+    map.addSource('earthquakes', {
+        'type': 'geojson',
+        'data':
+            'https://maplibre.org/maplibre-gl-js/docs/assets/earthquakes.geojson'
+    });
+    // Basic circle and symbol layers earthquakes
+    map.addLayer({
+        'id': 'earthquakes',
+        'type': 'circle',
+        'source': 'earthquakes',
+        'paint': {
+            'circle-color': '#ff0000'
+        }
+    });
+}
+
 function openOp(){
     document.getElementById("mapoptions").style.width = "250px";
     document.getElementById("openoptions").style.display = "none"
@@ -304,9 +322,26 @@ function changeSat(){
 }
 
 function travelto(){
-    var user_search = document.getElementById("searchdata").value;
+    var user_search = document.getElementById("searchdata").value.toUpperCase();
     //needs to check for cities/towns and travel to its coords if valid
-    if(user_search == "Lancaster"){
+    let valid = false;
+
+    for (let i = 0; i < locations.length; i++){
+        if(user_search == locations[i][0].toUpperCase()){
+            map.flyTo({
+                center: [locations[i][1], locations[i][2]],
+                zoom: 10,
+                essential: true // this animation is considered essential with respect to prefers-reduced-motion
+            });
+            valid = true;
+        }
+    }
+
+    if(valid == false){
+        alert("Invalid location.");
+    }
+
+    /*if(user_search == "Lancaster"){
         map.flyTo({
             center: [-2.7992930453615545, 54.0449047526189],
             essential: true // this animation is considered essential with respect to prefers-reduced-motion
@@ -318,5 +353,5 @@ function travelto(){
         });
     } else {
         alert("Invalid location");
-    }
+    }*/
 }

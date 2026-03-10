@@ -97,20 +97,21 @@ button:hover {background: black; color: white; }
     align-items: center;
     display: none;
     left: 0; top: 0;
-    position: absolute;
+    position: fixed;
     overflow: auto;
     margin: auto;
     width: 100%;
     height: 100%;
     z-index: 500;
     background-color: rgba(0, 0, 0, 0.75);
+    padding: 50px;
 }
 .close {
     color: #ffffff;
     position: absolute;
     top: 0; left: 0;
     font-size:60px;
-    padding: 60px;
+    padding: 50px;
     transition: 0.25s;
     z-index: 1000;
 } .close:hover {font-size: 70px;}

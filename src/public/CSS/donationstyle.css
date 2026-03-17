@@ -112,8 +112,8 @@ button:hover {background: black; color: white; }
     z-index: 1000;
 } .close:hover {font-size: 70px;}
 iframe{
-    position: absolute;
-    top: 17%; left: 17%;
+    display: block;
+    margin: auto;
     min-width: 700px;
     min-height: 700px;
 }

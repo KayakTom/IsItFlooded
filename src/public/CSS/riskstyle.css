@@ -61,12 +61,13 @@ body { margin: 0; padding: 0; height: 100%;}
     transition: 0.5s;
 }
 .tabs input:nth-child(1):checked ~ .buttons label:nth-child(1),
-.tabs input:nth-child(2):checked ~ .buttons label:nth-child(2){
+.tabs input:nth-child(2):checked ~ .buttons label:nth-child(2),
+.tabs input:nth-child(3):checked ~ .buttons label:nth-child(3){
     opacity: 1;
     width: 50px;
 }
 /*change width if another slide is added*/
-.content{position: relative; width: 200vw; display: flex; transition: 0.5s; bottom: 80px;}
+.content{position: relative; width: 300vw; display: flex; transition: 0.5s; bottom: 80px;}
 .content .box {
     position: relative;
     width: 100vw; height: 100vh;
@@ -78,10 +79,13 @@ body { margin: 0; padding: 0; height: 100%;}
 }
 
 .content .box:nth-child(1){
-    background: linear-gradient(180deg, #67bed9, #002e59)
+    background: linear-gradient(180deg, #67bed9, #002e59);
 }
 .content .box:nth-child(2){
-    background: linear-gradient(180deg, #67bed9, #002e59)
+    background: linear-gradient(180deg, #67bed9, #002e59);
+}
+.content .box:nth-child(3){
+    background: linear-gradient(180deg, #67bed9, #002e59);
 }
 
 .tabs input:nth-child(1):checked ~ .content{
@@ -89,6 +93,9 @@ body { margin: 0; padding: 0; height: 100%;}
 }
 .tabs input:nth-child(2):checked ~ .content{
     left: -100vw;
+}
+.tabs input:nth-child(3):checked ~ .content{
+    left: -200vw;
 }
 .content .box .contentBox{
     display: flex;
@@ -122,4 +129,23 @@ body { margin: 0; padding: 0; height: 100%;}
 }
 .boldCall:hover{
     color: red;
+}
+
+.popup {
+    display: none;
+    border-radius: 25px;
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    pointer-events: none;
+    width: 500px;
+    height: 150px;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 500;
+}
+.popup p{
+    color: #ffffff;
+    font-size: 0.5em;
 }

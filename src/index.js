@@ -153,12 +153,12 @@ async function extractFloodData(){
 
     for (let i = 0; i < walesData.length; i++){
         let data = {
-            id: walesData[i].FWACODE,
-            longitude: walesData[i].coordinates[0],
-            latitude: walesData[i].coordinates[1],
-            severity: walesData[i].SEVERITYVALUE
+            id: walesData[i].properties["FWACODE"],
+            longitude: walesData[i].geometry["coordinates"][0],
+            latitude: walesData[i].geometry["coordinates"][1],
+            severity: walesData[i].properties["SEVERITYVALUE"]
         }
-        floodData.push(data)
+        floodData.push(data);
     }
 
     return floodData;

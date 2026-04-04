@@ -50,8 +50,9 @@ async function connected(socket){
 async function floodWarnings(){
     const floodWarningOutputFilepath = "flood_warning_data/warning_data.json";
     const floodAreaOutputFilepath = "flood_warning_data/area_data.json";
+    const walesFloodWarningOutputFilepath = "flood_warning_data/wales_warning_data.json"
 
-    await API.floodWarningData()
+    await API.englandFloodWarningData()
     .then(function(data) {
         try{
             fs.writeFile(floodWarningOutputFilepath, JSON.stringify(data["items"], null, 4), 'utf-8');
@@ -71,12 +72,25 @@ async function floodWarnings(){
             console.log("Error writing to JSON", e);
         }
     });
+    // data variable isn't of type string...
+    await API.walesFloodWarningData()
+    .then(function(data){
+        console.log(JSON.stringify(data["features"]))
+        try{
+            fs.writeFile(walesFloodWarningOutputFilepath, JSON.stringify(data["features"], null, 4), 'utf-8');
+            console.log(`Data written to ${walesFloodWarningOutputFilepath} as JSON`);
+        }
+        catch (e){
+            console.log("Error writing to JSON", e);
+        }
+    })
     
 }
 
 async function extractFloodData(){
     const floodWarningOutputFilepath = "flood_warning_data/warning_data.json";
     const floodAreaOutputFilepath = "flood_warning_data/area_data.json";
+    const walesFloodWarningOutputFilepath = "flood_warning_data/wales_warning_data.json"
     let warningData, areaData, floodData = [];
 
     await floodWarnings();
@@ -108,6 +122,19 @@ async function extractFloodData(){
         areaData = JSON.parse(rawAreaData);
     }
 
+    const rawWalesData = await fs.readFile(walesFloodWarningOutputFilepath, 'utf-8')
+    console.log("Wales data read")
+    try {
+        walesData = JSON.parse(rawWalesData);
+        console.log("Parse Successful")
+    }
+    catch(e){
+        console.log("Parsing Error, going to retry...");
+        const rawWalesData = await fs.readFile(walesFloodWarningOutputFilepath, 'utf-8')
+        await new Promise(res => setTimeout(res, 50));
+        walesData = JSON.parse(rawWalesData)
+    }
+
     // Loops through and compares the warning and flood area IDs and if there is ones that are the same, it places the data in the format for the data variable
     // Not all flood warnings are acquired as not all have an area data, therefore need to figure out how to get those longs and lats that don't have area data
     for (let i = 0; i < warningData.length; i++){
@@ -122,6 +149,16 @@ async function extractFloodData(){
                 floodData.push(data);
             }
         }
+    }
+
+    for (let i = 0; i < walesData.length; i++){
+        let data = {
+            id: walesData[i].properties["FWACODE"],
+            longitude: walesData[i].geometry["coordinates"][0],
+            latitude: walesData[i].geometry["coordinates"][1],
+            severity: walesData[i].properties["SEVERITYVALUE"]
+        }
+        floodData.push(data);
     }
 
     return floodData;

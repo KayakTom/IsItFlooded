@@ -20,9 +20,8 @@ function markerCreation(markerData){
     markers = [];
     let markerIcon;
 
+    // Extracts the flood warning data from the dictionary sent from the server for the relevant severity of flood
     for (let i = 0; i < markerData.length; i++){
-        console.log(i);
-        console.log(markerData[i].severity);
         switch(markerData[i].severity){
             case 1: 
                 // Creates the severe marker image element
@@ -54,6 +53,7 @@ function markerCreation(markerData){
                 markerIcon = imgLow;
                 break;
         }
+        // Sets up the new marker with the required data
         const newMarker = new maplibregl.Marker({
             element: markerIcon,
             offset: [0, -4]
@@ -66,26 +66,6 @@ function markerCreation(markerData){
     }
 }
 
-// const marker = new maplibregl.Marker({
-//     element: imgLow
-//     })
-//     .setLngLat([-2.82761929994521, 54.057922455571074])
-// 	.setPopup(popup) // sets a popup on this marker
-//     .addTo(map);
-
-// Look into this as not working...
-// function flyhere() {
-//     let lngLat = marker.getLngLat();
-//     map.flyTo({
-//         center: [lngLat.lng, lngLat.lat],
-//         essential: true
-//     });
-// }
-
-// marker.on('click', flyhere);
-
-// The 'building' layer in the streets vector source contains building-height
-// data from OpenStreetMap.
 map.on('load', () => {
     // Insert the layer beneauth any symbol layer.
     const layers = map.getStyle().layers;

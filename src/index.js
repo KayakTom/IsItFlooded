@@ -10,6 +10,9 @@ const http = require("http");
 const app = express();
 const fs = require("fs").promises;
 
+require("dotenv").config();
+const apiKey = process.env.API_KEY;
+
 const Database = require("better-sqlite3");
 const db = new Database('IIFStationData.db');
 
@@ -73,9 +76,9 @@ async function floodWarnings(){
         }
     });
     // data variable isn't of type string...
-    await API.walesFloodWarningData()
+    await API.walesFloodWarningData(apiKey)
     .then(function(data){
-        console.log(JSON.stringify(data["features"]))
+        console.log("wales data:", JSON.stringify(data))
         try{
             fs.writeFile(walesFloodWarningOutputFilepath, JSON.stringify(data["features"], null, 4), 'utf-8');
             console.log(`Data written to ${walesFloodWarningOutputFilepath} as JSON`);

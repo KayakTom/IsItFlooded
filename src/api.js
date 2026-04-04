@@ -16,12 +16,12 @@ export async function floodAreaData(){
 }
 
 // Using a proxy is recommended
-export async function walesFloodWarningData(){
+export async function walesFloodWarningData(apiKey){
     return await fetch(wales_flood_warning_api_url,
         {
             method: "GET",
             headers:{
-                "Ocp-Apim-Subscription-Key": "4396b19c38b647fda3a55626ccc8658e",
+                "Ocp-Apim-Subscription-Key": apiKey,
                 "Accept": "wales_warning_data.json"
             }
         }

@@ -5,7 +5,7 @@ function createStationRepository(db) {
 
     const insertStatement = db.prepare(`
         INSERT OR IGNORE INTO station
-        (reference, label, river_name, latitude, longitude)
+        (station_reference, label, river_name, latitude, longitude)
         VALUES (?, ?, ?, ?, ?);
     `);
 
@@ -33,7 +33,7 @@ function createStationRepository(db) {
 
     function getByReference(reference) {
         return db.prepare(`
-            SELECT * FROM station WHERE reference = ?
+            SELECT * FROM station WHERE station_reference = ?
         `).get(reference);
     }
 

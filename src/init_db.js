@@ -29,8 +29,6 @@ async function main(db, api) {
     const stationRepo = createStationRepository(db);
     
     stationRepo.insertMany(stations);
-
-    console.log(stationRepo.getAll())
 }
 
 module.exports = { main };

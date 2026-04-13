@@ -8,16 +8,24 @@
 // -    then can read, do whatever you want with the database as it is saved
 //          along the line I'll add SQL-safe convenience functions for the database for getting latest reading by station, getting stations by river etc.
 
+const BASE_URL = 'https://environment.data.gov.uk/flood-monitoring';
+
 const { createSchema } = require("./database/schema");
 const { createStationRepository } = require("./database/repositories/station");
 const { createReadingRepository } = require("./database/repositories/reading");
+const { createSyncRepository } = require("./database/repositories/sync");
 const { cleanString } = require("./database/services/string_cleaner");
 
 async function main(db, api) {
     createSchema(db);
 
+    const stationRepo = createStationRepository(db);
+    const readingRepo = createReadingRepository(db);
+    const syncRepo = createSyncRepository(db);
+
     const stationData = await api.stationData();
 
+    // get all the stations and add them to the database if they don't already exist.
     const stations = stationData.items.map(item => ({
         reference: cleanString(item.stationReference),
         label: cleanString(item.label),
@@ -26,9 +34,32 @@ async function main(db, api) {
         longitude: parseFloat(item.long)
     }));
 
-    const stationRepo = createStationRepository(db);
-    
     stationRepo.insertMany(stations);
+
+    // get the last sync time and then get all the readings since that time for each station and add them to the database.
+    const lastSync = await syncRepo.getLastSync();
+
+    if (lastSync) {
+        for (const station of stations) {
+            console.log(`Syncing readings for station ${station.reference} since ${lastSync}...`);
+            const response = await fetch(`${BASE_URL}/id/stations/${station.reference}/readings?since=${lastSync}&parameter=level`);
+
+            const data = await response.json();
+
+            const readings = data.items.map(item => ({
+                station_reference: cleanString(station.reference),
+                timestamp: new Date(item.dateTime),
+                value: parseFloat(item.value)
+            }));
+
+            readingRepo.insertMany(readings);
+        }
+    }
+    
+    const date = new Date();
+    syncRepo.updateLastSync(date.toISOString());
+    
+    console.log(readingRepo.getAll());
 }
 
 module.exports = { main };

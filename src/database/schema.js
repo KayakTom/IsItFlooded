@@ -14,28 +14,21 @@ function createSchema(db) {
     `);
 
     db.exec(`
-        CREATE TABLE IF NOT EXISTS measure (
-            measure_id TEXT PRIMARY KEY,
+        CREATE TABLE IF NOT EXISTS reading (
             station_reference TEXT NOT NULL,
-            parameter TEXT,
-            qualifier TEXT,
-            unit_name TEXT,
-            period INTEGER,
+            date_time TEXT NOT NULL,
+            value REAL NOT NULL,
+            PRIMARY KEY(station_reference, date_time),
             FOREIGN KEY(station_reference)
-                REFERENCES station(reference)
+                REFERENCES station(station_reference)
                 ON DELETE CASCADE
         );
     `);
 
     db.exec(`
-        CREATE TABLE IF NOT EXISTS reading (
-            measure_id TEXT NOT NULL,
-            date_time TEXT NOT NULL,
-            value REAL NOT NULL,
-            PRIMARY KEY(measure_id, date_time),
-            FOREIGN KEY(measure_id)
-                REFERENCES measure(measure_id)
-                ON DELETE CASCADE
+        CREATE TABLE IF NOT EXISTS sync_state (
+            key TEXT PRIMARY KEY,
+            value TEXT
         );
     `);
 }

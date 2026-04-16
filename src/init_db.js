@@ -17,15 +17,45 @@ const { createSyncRepository } = require("./database/repositories/sync");
 const { cleanString } = require("./database/services/string_cleaner");
 
 async function main(db, api) {
-    createSchema(db);
+    await createSchema(db);
 
     const stationRepo = createStationRepository(db);
     const readingRepo = createReadingRepository(db);
     const syncRepo = createSyncRepository(db);
 
     const stationData = await api.stationData();
+    const stations = prepareStationData(stationData);
+    stationRepo.insertMany(stations);
 
-    // get all the stations and add them to the database if they don't already exist.
+    const lastSync = await syncRepo.getLastSync();
+    const currentDate = new Date().toISOString();
+    const since = lastSync ?? currentDate;
+
+    const response = await fetch (`${BASE_URL}/data/readings?latest&parameter=level&_limit=1000000`);
+    if (!response.ok) {
+        console.error(`Failed to fetch reading data: ${response.statusText}`);
+        return;
+    }
+    const readingData = await response.json();
+
+    const readings = prepareReadingData(readingData);
+    readingRepo.insertMany(readings);
+
+    syncRepo.updateLastSync(currentDate);
+    console.log(`Sync complete. Last sync time updated to ${currentDate}.`);
+}
+
+function prepareReadingData(readingData) {
+    const readings = readingData.items.map(item => ({
+        station_reference: cleanString(item.stationReference),
+        date_time: new Date(item.dateTime).toISOString(),
+        value: parseFloat(item.value)
+    }));
+
+    return readings;
+}
+
+function prepareStationData(stationData) {
     const stations = stationData.items.map(item => ({
         reference: cleanString(item.stationReference),
         label: cleanString(item.label),
@@ -34,37 +64,7 @@ async function main(db, api) {
         longitude: parseFloat(item.long)
     }));
 
-    stationRepo.insertMany(stations);
-
-    // get the last sync time and then get all the readings since that time for each station and add them to the database.
-    const lastSync = await syncRepo.getLastSync();
-
-    if (lastSync) {
-        for (const station of stations) {
-
-            const response = await fetch(`${BASE_URL}/id/stations/${station.reference}/readings?since=${lastSync}&parameter=level`);
-
-            if (!response.ok) {
-                console.error(`Failed to fetch readings for station ${station.reference}: ${response.statusText}`);
-                continue;
-            }
-
-            const data = await response.json();
-
-            const readings = data.items.map(item => ({
-                station_reference: cleanString(station.reference),
-                timestamp: new Date(item.dateTime),
-                value: parseFloat(item.value)
-            }));
-
-            readingRepo.insertMany(readings);
-        }
-    }
-    
-    const date = new Date();
-    syncRepo.updateLastSync(date.toISOString());
-    
-    console.log(`Sync complete. Last sync time updated to ${date.toISOString()}.`);
+    return stations;
 }
 
 module.exports = { main };

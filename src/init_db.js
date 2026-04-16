@@ -41,8 +41,13 @@ async function main(db, api) {
 
     if (lastSync) {
         for (const station of stations) {
-            console.log(`Syncing readings for station ${station.reference} since ${lastSync}...`);
+
             const response = await fetch(`${BASE_URL}/id/stations/${station.reference}/readings?since=${lastSync}&parameter=level`);
+
+            if (!response.ok) {
+                console.error(`Failed to fetch readings for station ${station.reference}: ${response.statusText}`);
+                continue;
+            }
 
             const data = await response.json();
 
@@ -59,7 +64,7 @@ async function main(db, api) {
     const date = new Date();
     syncRepo.updateLastSync(date.toISOString());
     
-    console.log(readingRepo.getAll());
+    console.log(`Sync complete. Last sync time updated to ${date.toISOString()}.`);
 }
 
 module.exports = { main };

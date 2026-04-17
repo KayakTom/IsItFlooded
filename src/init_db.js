@@ -29,19 +29,20 @@ async function main(db, api) {
     stationRepo.insertMany(stations);
 
     const lastSync = await syncRepo.getLastSync();
-    const testDate = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString(); // set 24 hours before
+    const testDate = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString(); // set 24 hours before if lastSync is null (first time running the script)
     const since = lastSync ?? testDate;
 
     console.log(`Last sync time: ${since}. Fetching readings since this time...`);
+    // concurrently fetch readings for stations in batches
     for (let i = 0; i < stations.length; i += CONCURRENCY) {
         const chunk = stations.slice(i, i + CONCURRENCY);
         await Promise.all(chunk.map(station => syncStation(station, since, readingRepo)));
-        await new Promise(resolve => setTimeout(resolve, 1000)); // delay between batches to avoid overwhelming the API
+        await new Promise(resolve => setTimeout(resolve, 500)); // delay between batches to avoid getting rate limited
     }
 
     const currentDate = new Date().toISOString();
     syncRepo.updateLastSync(currentDate);
-    console.log(`Sync complete. Last sync time updated to ${currentDate}.`);
+    console.log(`Sync complete. Last sync time updated to ${currentDate}`);
 }
 
 function prepareStationData(stationData) {
@@ -70,6 +71,7 @@ async function syncStation(station, lastSync, readingRepo) {
     try {
         // create dedicated part in api for this bit
         const response = await fetch(`${BASE_URL}/id/stations/${station.reference}/readings?since=${lastSync}&parameter=level`);
+
         if (!response.ok) {
             console.error(`Failed to fetch readings for station ${station.reference}: ${response.statusText}`);
             return;

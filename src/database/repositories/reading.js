@@ -1,24 +1,21 @@
-// this repository module creates an interface with prepared statements that can talk with the database's station table. 
-// makes it safer than copying raw SQL everywhere.
 
 function createReadingRepository(db) {
 
     const insertStatement = db.prepare(`
         INSERT OR IGNORE INTO reading
-        (station_reference, timestamp, value)
+        (station_reference, date_time, value)
         VALUES (?, ?, ?);
     `);
 
     function insert(reading) {
         insertStatement.run(
             reading.station_reference,
-            reading.timestamp,
+            reading.date_time,
             reading.value
         );
     }
 
-    // sqlite likes prepared transactions when inserting many
-    // it is better for performance and eliminates mis-writes.
+
     const insertManyTransaction = db.transaction((readings) => {
         for (const reading of readings) {
             insert(reading);
@@ -29,10 +26,10 @@ function createReadingRepository(db) {
         insertManyTransaction(readings);
     }
 
-    function getByReference(station_reference) {
+    function getByReference(reference) {
         return db.prepare(`
             SELECT * FROM reading WHERE station_reference = ?
-        `).get(station_reference);
+        `).get(reference);
     }
 
     function getAll() {

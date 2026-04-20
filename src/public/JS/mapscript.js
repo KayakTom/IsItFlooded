@@ -11,9 +11,8 @@ let map = new maplibregl.Map({
   });
 
 // create the popup
-const popup = new maplibregl.Popup({offset: 40}).setText(
-    'Example for site information. Could possibly add hyperlinks here for other pages.'
-);
+const popup = new maplibregl.Popup({offset: 40})
+    .setText('Example for site information. Could possibly add hyperlinks here for other pages.');
 
 // Only one marker truly displayed on map, not all of them
 function markerCreation(markerData){

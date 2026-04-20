@@ -37,14 +37,24 @@ async function connected(socket){
     
     console.log(socket.id, "has connected");
 
-    
+    // Acquires the send data and exponentially waits until it is completed
     let sendData = await extractFloodData();
-    console.log(sendData);
-    // database();
-
-    // Extract warning IDs, severity, longitude and latitude from JSON files
-    // Send that specific information to client side (mapscript.js)
+    
+    // Sends the data to the warnings event for the front end to use
     socket.emit("warnings", sendData);
+
+    // Updates the flood warning data every hour
+    setInterval(
+        async function () {
+            console.log("Interval Working")
+            // Acquires the send data and exponentially waits until it is completed
+            let sendData = await extractFloodData();
+            
+            // Sends the data to the warnings event for the front end to use
+            socket.emit("warnings", sendData);
+        },
+        3600000
+    );
 }
 
 async function floodWarnings(){

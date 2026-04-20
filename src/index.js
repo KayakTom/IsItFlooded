@@ -43,7 +43,7 @@ async function connected(socket){
     // Sends the data to the warnings event for the front end to use
     socket.emit("warnings", sendData);
 
-    // Updates the flood warning data every hour
+    // Updates the flood warning data every hour (3.6 million milliseconds)
     setInterval(
         async function () {
             console.log("Interval Working")
@@ -152,9 +152,11 @@ async function extractFloodData(){
             if (warningData[i].floodAreaID == areaData[j].fwdCode){
                 let data = {
                     id: warningData[i].floodAreaID,
+                    area: warningData[i].eaAreaName,
                     longitude: areaData[j].long,
                     latitude: areaData[j].lat,
                     severity: warningData[i].severityLevel,
+                    time: new Date(),
                 }
                 floodData.push(data);
             }
@@ -166,7 +168,8 @@ async function extractFloodData(){
             id: walesData[i].properties["FWACODE"],
             longitude: walesData[i].geometry["coordinates"][0],
             latitude: walesData[i].geometry["coordinates"][1],
-            severity: walesData[i].properties["SEVERITYVALUE"]
+            severity: walesData[i].properties["SEVERITYVALUE"],
+            time: new Date()
         }
         floodData.push(data);
     }

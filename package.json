@@ -5,5 +5,8 @@
     "dotenv": "^17.3.1",
     "express": "^5.2.1",
     "socket.io": "^4.8.3"
+  },
+  "scripts": {
+    "server": "docker run -p 5500:5500 isitflooded-node-app"
   }
 }

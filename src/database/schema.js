@@ -1,8 +1,7 @@
 // this module is in charge of creating/updating the schema if it does not exist.
 
 function createSchema(db) {
-    db.exec(`PRAGMA foreign_keys = ON;`);
-
+    
     db.exec(`
         CREATE TABLE IF NOT EXISTS station (
             station_reference TEXT PRIMARY KEY,

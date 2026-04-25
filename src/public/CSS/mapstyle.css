@@ -70,3 +70,10 @@ html, body, #map { height: 100%; }
     transition: 0.25s;
     z-index: 1000;
 } .open:hover {font-size: 60px;}
+
+.maplibregl-popup-content {
+    background-color: #1BDEDE;
+    color: black;
+    border-radius: 5px;
+    padding: 10px;
+}

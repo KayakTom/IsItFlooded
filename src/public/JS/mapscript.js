@@ -11,13 +11,13 @@ let map = new maplibregl.Map({
   });
 
 // create the popup
-const popup = new maplibregl.Popup({offset: 40})
-    .setText('Example for site information. Could possibly add hyperlinks here for other pages.');
+// const popup = new maplibregl.Popup({offset: 40})
+//     .setText('Example for site information. Could possibly add hyperlinks here for other pages.');
 
 // Only one marker truly displayed on map, not all of them
 function markerCreation(markerData){
     markers = [];
-    let markerIcon;
+    let markerIcon, popup;
 
     // Extracts the flood warning data from the dictionary sent from the server for the relevant severity of flood
     for (let i = 0; i < markerData.length; i++){
@@ -30,6 +30,19 @@ function markerCreation(markerData){
                 imgSev.width = "50";
                 imgSev.height = "75";
                 markerIcon = imgSev;
+
+                const popupSev = new maplibregl.Popup({
+                    offset: [0, -10]
+                })
+                .setHTML(`
+                    <h5>Flood Warning Information</h5>
+                    <p>Warning Severity: Severe</p>
+                    <p>Area: ${markerData[i].area}</p>
+                    <a href="risk.html">Flood Risk Management Information</a>
+                    <p>Last Updated: ${markerData[i].time}</p>
+                    `)
+                popup = popupSev
+
                 break;
                 
             case 2: 
@@ -40,8 +53,21 @@ function markerCreation(markerData){
                 imgMed.width = "50";
                 imgMed.height = "75";
                 markerIcon = imgMed;
-                break;
 
+                const popupMed = new maplibregl.Popup({
+                    offset: [0, -10]
+                })
+                .setHTML(`
+                    <h5>Flood Warning Information</h5>
+                    <p>Warning Severity: Medium</p>
+                    <p>Area: ${markerData[i].area}</p>
+                    <a href="risk.html">Flood Risk Management Information</a>
+                    <p>Last Updated: ${markerData[i].time}</p>
+                    `)
+                popup = popupMed
+
+                break;
+                
             case 3: 
                 // Creates the low marker image element
                 const imgLow = document.createElement("Img");
@@ -50,8 +76,26 @@ function markerCreation(markerData){
                 imgLow.width = "50";
                 imgLow.height = "75";
                 markerIcon = imgLow;
+
+                const popupLow = new maplibregl.Popup({
+                    offset: [0, -10],
+                    maxWidth: 500
+                })
+                .setHTML(`
+                    <h3>Flood Warning Information</h3>
+                    <p>Warning Severity: Low</p>
+                    <p>Area: ${markerData[i].area}</p>
+                    <a href="risk.html">Flood Risk Management Information</a>
+                    <p>Last Updated: ${markerData[i].time}</p>
+                    `)
+                popup = popupLow
+
                 break;
         }
+        
+        
+        // .setText("Hello I am a popup")
+
         // Sets up the new marker with the required data
         const newMarker = new maplibregl.Marker({
             element: markerIcon,
@@ -64,6 +108,13 @@ function markerCreation(markerData){
         markers.push(newMarker);
     }
 }
+
+map.on("click", (event) => {
+    // Ignore the clicks on existing markers
+    if(event.originalEvent.target.closest(".map-marker")){
+        return;
+    }
+});
 
 map.on('load', () => {
     // Insert the layer beneauth any symbol layer.

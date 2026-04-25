@@ -3,7 +3,7 @@ const england_flood_area_api_url = "https://environment.data.gov.uk/flood-monito
 const england_flood_stations_url = "https://environment.data.gov.uk/flood-monitoring/id/stations/";
 // This uses Environment Agency flood and river level data from the real-time data API (Beta)
 
-const wales_flood_warning_api_url = "https://api.naturalresources.wales/floodwarnings/v3/all?key=4396b19c38b647fda3a55626ccc8658e"
+const wales_flood_warning_api_url = "https://api.naturalresources.wales/floodwarnings/v3/all?"
 
 // Accesses the england flood warning data API endpoint
 export async function englandFloodWarningData(){

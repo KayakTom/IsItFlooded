@@ -53,6 +53,8 @@ async function connected(socket){
     // Sends the data to the warnings event for the front end to use
     socket.emit("warnings", sendData);
 
+    database();
+
     // Updates the flood warning data every hour (3.6 million milliseconds)
     setInterval(
         async function () {

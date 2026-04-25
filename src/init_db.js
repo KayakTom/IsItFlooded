@@ -9,7 +9,7 @@
 //          along the line I'll add SQL-safe convenience functions for the database for getting latest reading by station, getting stations by river etc.
 
 const BASE_URL = 'https://environment.data.gov.uk/flood-monitoring'; // should move this to api.js 
-const CONCURRENCY = 5; // number of concurrent fetches to api
+const CONCURRENCY = 1; // number of concurrent fetches to api
 
 const { createSchema } = require("./database/schema");
 const { createStationRepository } = require("./database/repositories/station");
@@ -34,10 +34,11 @@ async function main(db, api) {
 
     console.log(`Last sync time: ${since}. Fetching readings since this time...`);
     // concurrently fetch readings for stations in batches
+    let total = 0;
     for (let i = 0; i < stations.length; i += CONCURRENCY) {
         const chunk = stations.slice(i, i + CONCURRENCY);
         await Promise.all(chunk.map(station => syncStation(station, since, readingRepo)));
-        await new Promise(resolve => setTimeout(resolve, 500)); // delay between batches to avoid getting rate limited
+        await new Promise(resolve => setTimeout(resolve, 120)); // delay between batches to avoid getting rate limited
     }
 
     const currentDate = new Date().toISOString();
@@ -67,6 +68,7 @@ function prepareReadingData(readingData, stationReference) {
     return readings;
 }
 
+// Getting past data, rate limited to 500 fetches a minute, takes forever
 async function syncStation(station, lastSync, readingRepo) {
     try {
         // create dedicated part in api for this bit

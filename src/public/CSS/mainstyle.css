@@ -73,3 +73,36 @@ input[type=email], input[type=password] {
 .login button:hover{
     color: #00ffcc;
 }
+
+.maplibregl-popup-content {
+    background-color: #E8F4F8;
+    color: black;
+    border-radius: 5px;
+    padding: 10px;
+    text-align: center;
+
+}
+
+.maplibregl-popup-anchor-bottom .maplibregl-popup-tip,
+.maplibregl-popup-anchor-bottom-left .maplibregl-popup-tip,
+.maplibregl-popup-anchor-bottom-right .maplibregl-popup-tip
+{
+    border-top-color: #E8F4F8;
+}
+
+.maplibregl-popup-anchor-top .maplibregl-popup-tip,
+.maplibregl-popup-anchor-top-left .maplibregl-popup-tip,
+.maplibregl-popup-anchor-top-right .maplibregl-popup-tip
+{
+    border-bottom-color: #E8F4F8;
+}
+
+.maplibregl-popup-anchor-left .maplibregl-popup-tip
+{
+    border-right-color: #E8F4F8;
+}
+
+.maplibregl-popup-anchor-right .maplibregl-popup-tip
+{
+    border-left-color: #E8F4F8;
+}

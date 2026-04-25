@@ -175,9 +175,11 @@ async function extractFloodData(){
             if (warningData[i].floodAreaID == areaData[j].fwdCode){
                 let data = {
                     id: warningData[i].floodAreaID,
+                    area: warningData[i].eaAreaName,
                     longitude: areaData[j].long,
                     latitude: areaData[j].lat,
                     severity: warningData[i].severityLevel,
+                    time: new Date(),
                 }
                 floodData.push(data);
             }
@@ -191,7 +193,8 @@ async function extractFloodData(){
             id: walesData[i].properties["FWACODE"],
             longitude: walesData[i].geometry["coordinates"][0],
             latitude: walesData[i].geometry["coordinates"][1],
-            severity: walesData[i].properties["SEVERITYVALUE"]
+            severity: walesData[i].properties["SEVERITYVALUE"],
+            time: new Date()
         }
         floodData.push(data);
     }

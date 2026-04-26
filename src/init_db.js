@@ -1,91 +1,94 @@
 'use strict';
 
-// RUNDOWN OF HOW THE DATABASE WORKS:
-// -    schema initilisation (if not already existing.)
-// -    load in raw json data from the APIs
-// -    process & sanitise the raw data so it is ready to be inserted into the database
-// -    then insert into database using respective database table repositiories
-// -    then can read, do whatever you want with the database as it is saved
-//          along the line I'll add SQL-safe convenience functions for the database for getting latest reading by station, getting stations by river etc.
-
-const BASE_URL = 'https://environment.data.gov.uk/flood-monitoring'; // should move this to api.js 
-const CONCURRENCY = 1; // number of concurrent fetches to api
-
 const { createSchema } = require("./database/schema");
 const { createStationRepository } = require("./database/repositories/station");
-const { createReadingRepository } = require("./database/repositories/reading");
-const { createSyncRepository } = require("./database/repositories/sync");
+const { createMeasureRepository } = require("./database/repositories/measure");
 const { cleanString } = require("./database/services/string_cleaner");
 
 async function main(db, api) {
-    await createSchema(db);
+    console.log("~~ Initialising database... ~~");
+    createSchema(db);
 
     const stationRepo = createStationRepository(db);
-    const readingRepo = createReadingRepository(db);
-    const syncRepo = createSyncRepository(db);
+    const measureRepo = createMeasureRepository(db);
+
+    let validStations = new Set();
     
+    // store the stations
+    console.log("Fetching station data from API...");
     const stationData = await api.stationData();
     const stations = prepareStationData(stationData);
     stationRepo.insertMany(stations);
+    validStations = new Set(stations.map(s => s.reference));
+    console.log(`Inserted ${stations.length} stations into the database.`);
 
-    const lastSync = await syncRepo.getLastSync();
-    const testDate = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString(); // set 24 hours before if lastSync is null (first time running the script)
-    const since = lastSync ?? testDate;
-
-    console.log(`Last sync time: ${since}. Fetching readings since this time...`);
-    // concurrently fetch readings for stations in batches
-    let total = 0;
-    for (let i = 0; i < stations.length; i += CONCURRENCY) {
-        const chunk = stations.slice(i, i + CONCURRENCY);
-        await Promise.all(chunk.map(station => syncStation(station, since, readingRepo)));
-        await new Promise(resolve => setTimeout(resolve, 120)); // delay between batches to avoid getting rate limited
-    }
-
-    const currentDate = new Date().toISOString();
-    syncRepo.updateLastSync(currentDate);
-    console.log(`Sync complete. Last sync time updated to ${currentDate}`);
+    // get the possible measures available at each station, and update their latest readings
+    console.log("Fetching measure data from API...");
+    const measureData = await api.measureData();
+    const measures = prepareMeasureData(measureData, validStations);
+    measureRepo.insertMany(measures);
+    console.log(`Inserted ${measures.length} measures into the database.`);
 }
 
 function prepareStationData(stationData) {
-    const stations = stationData.items.map(item => ({
-        reference: cleanString(item.stationReference),
-        label: cleanString(item.label),
-        river_name: cleanString(item.riverName),
-        latitude: parseFloat(item.lat),
-        longitude: parseFloat(item.long)
-    }));
+    const stations = [];
+    const errors = [];
+
+    for (const item of stationData.items) {
+        try {
+            const lat = parseFloat(item.lat);
+            const long = parseFloat(item.long);
+            
+            if (isNaN(lat) || isNaN(long)) {
+                throw new Error(`Invalid coordinates: lat=${item.lat}, long=${item.long}`);
+            }
+
+            stations.push({
+                reference: cleanString(item.stationReference),
+                label: cleanString(item.label),
+                river_name: cleanString(item.riverName),
+                latitude: lat,
+                longitude: long
+            });
+        } catch (error) {
+            errors.push({ item, error: error.message });
+        }
+    }
+
+    if (errors.length > 0) {
+        console.warn(`Warning: ${errors.length} station entries were skipped due to errors.`);
+    }
 
     return stations;
 }
 
-function prepareReadingData(readingData, stationReference) {
-    const readings = readingData.items.map(item => ({
-        station_reference: cleanString(stationReference),
-        timestamp: new Date(item.dateTime).toISOString(),
-        value: item.value !== undefined ? parseFloat(item.value) : null
-    }));
+function prepareMeasureData(measureData, validStations) {
+    const measures = [];
+    const errors = [];
 
-    return readings;
-}
+    for (const item of measureData.items) {
+        try {
+            const stationReference = cleanString(item.stationReference);
 
-// Getting past data, rate limited to 500 fetches a minute, takes forever
-async function syncStation(station, lastSync, readingRepo) {
-    try {
-        // create dedicated part in api for this bit
-        const response = await fetch(`${BASE_URL}/id/stations/${station.reference}/readings?since=${lastSync}&parameter=level`);
+            if (!validStations.has(stationReference)) continue;
 
-        if (!response.ok) {
-            console.error(`Failed to fetch readings for station ${station.reference}: ${response.statusText}`);
-            return;
+            measures.push({
+                station_reference: stationReference,
+                parameter: cleanString(item.parameter),
+                unit_name: cleanString(item.unitName),
+                latest_reading: item.latestReading ? parseFloat(item.latestReading.value) : null,
+                last_updated_timestamp: item.latestReading ? cleanString(item.latestReading.dateTime) : null
+            });
+        } catch (error) {
+            errors.push({ item, error: error.message });
         }
-
-        const readingData = await response.json();
-        const readings = prepareReadingData(readingData, station.reference);
-        readingRepo.insertMany(readings);
-
-    } catch (error) {
-        console.error(`Error syncing station ${station.reference}: ${error.message}`);
     }
+
+    if (errors.length > 0) {
+        console.warn(`Warning: ${errors.length} measure entries were skipped due to errors.`);
+    }
+
+    return measures;
 }
 
 module.exports = { main };

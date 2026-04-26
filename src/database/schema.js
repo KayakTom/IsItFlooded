@@ -1,8 +1,8 @@
 // this module is in charge of creating/updating the schema if it does not exist.
 
 function createSchema(db) {
-    
     db.exec(`
+
         CREATE TABLE IF NOT EXISTS station (
             station_reference TEXT PRIMARY KEY,
             label TEXT,
@@ -10,24 +10,17 @@ function createSchema(db) {
             latitude REAL NOT NULL,
             longitude REAL NOT NULL
         );
-    `);
 
-    db.exec(`
-        CREATE TABLE IF NOT EXISTS reading (
+        CREATE TABLE IF NOT EXISTS measure (
             station_reference TEXT NOT NULL,
-            date_time TEXT NOT NULL,
-            value REAL NOT NULL,
-            PRIMARY KEY(station_reference, date_time),
+            parameter TEXT NOT NULL,
+            unit_name TEXT,
+            latest_reading REAL,                       -- from latest reading for this measure, updated when new readings are inserted
+            last_updated_timestamp TEXT,                -- 
+            UNIQUE(station_reference, parameter),
             FOREIGN KEY(station_reference)
                 REFERENCES station(station_reference)
                 ON DELETE CASCADE
-        );
-    `);
-
-    db.exec(`
-        CREATE TABLE IF NOT EXISTS sync_state (
-            key TEXT PRIMARY KEY,
-            value TEXT
         );
     `);
 }

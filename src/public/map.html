@@ -9,15 +9,13 @@
 
   <script src="https://cdn.socket.io/4.8.1/socket.io.min.js" integrity="sha384-mkQ3/7FUtcGyoppY6bz/PORYoGqOl7/aSUMn2ymDOJcapfS6PHqxhRTMh1RR0Q6+" crossorigin="anonymous"></script>
 
-  <script src="JS/api.js"></script>
-  <script src="JS/script.js"></script>
-
   <title>FloodMap</title>
   <link rel="stylesheet" href="CSS/mapstyle.css">
 </head>
 <body>
   <div id="mapoptions" class="options">
     <a class="close" onclick="closeOp()">&times;</a>
+    <span class="backbg" onclick="backToMain()"><label class="back" onclick="backToMain()"><b>Home</b></label></span>
     <label><b>Appearance</b></label>
     <button id="positron" onclick="changePositron()">Positron</button>
     <button id="bright" onclick="changeBright()">Bright</button>
@@ -25,5 +23,6 @@
   <span class="open" onclick="openOp()">&#9776;</span>
   <div id="map"></div>
 <script src="JS/mapscript.js"></script>
+<script src="JS/script.js"></script>
 </body>
 </html>

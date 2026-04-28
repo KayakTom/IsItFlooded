@@ -21,12 +21,30 @@ html, body, #map { height: 100%; }
     font-size: 1.7em;
     padding: 20px;
     color: #ffffff;
+    transition: 0.5s;
+}
+.options .back{
+    color: black;
+}
+.options .back:hover {
+    font-size: 1.9em;
+    color: white;
+}
+.options .backbg {
+    width: 100%;
+    padding: 20px;
+    background-color: yellow;
+    transition: 0.5s;
+}
+.options .backbg:hover {
+    background-color: blue;
 }
 .options button {
     font-size: 1.2em; text-decoration: none;
     padding: 5px 25px;
     border: none;
     border-radius: 40px;
+    transition: 0.25s;
 } 
 .options button:hover { font-size: 1.5em; }
 #positron { background-color: #ffffff; color: #000000;}

@@ -17,7 +17,7 @@
                 <li><a href="risk.html">Flood Risk Management</a></li>
             </ul>
         </div>
-        <div class="donation A">
+        <div class="donation Res">
             <div class="icons">
                 <img src="Images/rescue_uk.png" class="image" onclick="go_rescue()"></img>
                 <button class="donorInfo" onclick="open_modal('rescue')">Go Donate</a></button>
@@ -27,7 +27,7 @@
                 <p>Information about this donor</p>
             </div>
         </div>
-        <div class="donation B">
+        <div class="donation Cross">
             <div class="text">
                 <h1>British Red Cross</h2>
                 <p>Information about this donor</p>
@@ -37,7 +37,7 @@
                 <button class="donorInfo" onclick="open_modal('redcross')">Go Donate</a></button>
             </div>
         </div>
-        <div class="donation C">
+        <div class="donation Caf">
             <div class="icons">
                 <img src="Images/cafod.jpg" class="image" onclick="go_cafod()"></img>
                 <button class="donorInfo" onclick="open_modal('cafod')">Go Donate</a></button>
@@ -48,9 +48,17 @@
             </div>
         </div>
 
-        <div class="modal">
+        <div id="modal" class="modalA"> <!--rescue-->
             <a class="close" onclick="close_modal()">&times;</a>
-            <iframe id="changeable"></iframe>
+            <iframe Permissions-Policy: "geolocation=*" src="https://help.rescue-uk.org/donate-pmx?ms=gs_pmax_fy25_gen_unres_ukmk_feb&initialms=gs_pmax_fy25_gen_unres_ukmk_feb&utm_campaign=fy25_gen_unres&utm_content=performancemax&gad_source=1&gad_campaignid=22150306691&gclid=EAIaIQobChMIz6KEneeDkwMVbZBQBh1jDSPcEAAYAiAAEgJInPD_BwE"></iframe>
+        </div>
+        <div id="modal" class="modalB">  <!--redcross-->
+            <a class="close" onclick="close_modal()">&times;</a>
+            <iframe Permissions-Policy: "geolocation=*" src="https://donate.redcross.org.uk/appeal/disaster-fund"></iframe>
+        </div>
+        <div id="modal" class="modalC">  <!--cafod-->
+            <a class="close" onclick="close_modal()">&times;</a>
+            <iframe Permissions-Policy: "geolocation=*" src="https://cafod.org.uk/give/donate-to-emergencies?form=emergencyresponsefund"></iframe>
         </div>
         <script src="JS/donation.js"></script>
     </body>

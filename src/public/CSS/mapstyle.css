@@ -63,10 +63,14 @@ html, body, #map { height: 100%; }
 } .close:hover {font-size: 60px;}
 
 .open {
-    position: absolute; top: 0; left: 0;
-    cursor: pointer; padding: 15px;
-    float: left;
-    color: #000000; font-size: 50px;
+    color: #000000;
+    position: absolute; 
+    top: 0; 
+    left: 0;
+    font-size: 50px;
+    margin: auto;
+    cursor: pointer;
+    /*float: left;*/
     transition: 0.25s;
     z-index: 1000;
 } .open:hover {font-size: 60px;}

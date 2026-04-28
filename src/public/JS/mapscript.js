@@ -334,27 +334,6 @@ function changeSat(){
     map.setStyle(satelliteStyle)
 }
 
-function travelto(){
-    var user_search = document.getElementById("searchdata").value.toUpperCase();
-    //needs to check for cities/towns and travel to its coords if valid
-    let valid = false;
-
-    for (let i = 0; i < locations.length; i++){
-        if(user_search == locations[i][0].toUpperCase()){
-            map.flyTo({
-                center: [locations[i][1], locations[i][2]],
-                zoom: 10,
-                essential: true // this animation is considered essential with respect to prefers-reduced-motion
-            });
-            valid = true;
-        }
-    }
-
-    if(valid == false){
-        alert("Invalid location.");
-    }
-}
-
 function toggleMarkers(sev){
     if(sev == 1){ //high
         for(let i = 0; i < sevMarkers.length; i++){
@@ -386,5 +365,66 @@ function toggleMarkers(sev){
             }
         }
         lowMark = !(lowMark);
+    }
+}
+
+function travelto(){
+    document.getElementById("locdropdown").style.display = "none";
+    var user_search = document.getElementById("searchdata").value.toUpperCase();
+    //needs to check for cities/towns and travel to its coords if valid
+    let valid = false;
+
+    for (let i = 0; i < locations.length; i++){
+        if(user_search == locations[i][0].toUpperCase()){
+            map.flyTo({
+                center: [locations[i][1], locations[i][2]],
+                zoom: 10,
+                essential: true // this animation is considered essential with respect to prefers-reduced-motion
+            });
+            valid = true;
+        }
+    }
+
+    if(valid == false){
+        alert("Invalid location.");
+    }
+}
+
+function addDropdowns(){
+    var drop = document.getElementById("locdropdown");
+
+    for(let i = 0; i < locations.length; i++){
+        var link = document.createElement("a");
+        var txt = document.createTextNode(locations[i][0]);
+        link.appendChild(txt);
+
+        link.setAttribute("id", i.toString());
+        link.addEventListener("click", function(){
+            document.getElementById("searchdata").value = this.innerText;
+            travelto();
+        });
+
+        drop.appendChild(link);
+    }
+}
+
+function setdropdown(value){
+    document.getElementById("locdropdown").style.display = value;
+}
+
+function filterDrops(){
+    const input = document.getElementById("searchdata");
+    const filter = input.value.toUpperCase();
+
+    const div = document.getElementById("locdropdown");
+    const a = div.getElementsByTagName("a");
+
+    for(let i = 0; i < a.length; i++){
+        txtValue = a[i].textContent || a[i].innerText;
+        if (txtValue.toUpperCase().indexOf(filter) > -1){
+            a[i].style.display = "";
+        } else {
+            a[i].style.display = "none";
+        }
     }
 }

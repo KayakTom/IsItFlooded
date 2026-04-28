@@ -13,7 +13,7 @@
   <title>FloodMap</title>
   <link rel="stylesheet" href="CSS/mapstyle.css">
 </head>
-<body>
+<body onload="addDropdowns()">
   <div id="mapoptions" class="options">
     <a class="close" onclick="closeOp()">&times;</a>
     <br>
@@ -30,11 +30,15 @@
   </div>
   
   <div class="searchbar">
-    <input type="text" id="searchdata" placeholder="Search for a city or town in England/Scotland/N.Ireland...">
+    <input onclick="setdropdown('block')" type="text" id="searchdata" placeholder="Search for a city or town in England/Scotland/N.Ireland..." onkeyup="filterDrops()">
     <button type="submit" onclick="travelto()"><i class="fa fa-search"></i></button>
+    <div id="locdropdown">
+
+    </div>
   </div>
+  
   <span id="openoptions" class="open" onclick="openOp()">&#9776;</span>
-  <div id="map"></div>
+  <div id="map" onclick="setdropdown('none')"></div>
 <script src="JS/cities.js"></script>
 <script src="JS/mapscript.js"></script>
 <script src="JS/script.js"></script>

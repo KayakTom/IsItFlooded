@@ -1,8 +1,13 @@
 // this module is in charge of creating/updating the schema if it does not exist.
 
+// Extract all data from warnings&area
+// number of datapoints
+// each warning into a variable with named attributes
+
+
 function createSchema(db) {
-    
     db.exec(`
+        BEGIN IMMIDIATE;
         CREATE TABLE IF NOT EXISTS station (
             station_reference TEXT PRIMARY KEY,
             label TEXT,
@@ -10,25 +15,48 @@ function createSchema(db) {
             latitude REAL NOT NULL,
             longitude REAL NOT NULL
         );
+        COMMIT;
     `);
 
     db.exec(`
-        CREATE TABLE IF NOT EXISTS reading (
+        BEGIN IMMIDIATE;
+        CREATE TABLE IF NOT EXISTS measure (
             station_reference TEXT NOT NULL,
-            date_time TEXT NOT NULL,
-            value REAL NOT NULL,
-            PRIMARY KEY(station_reference, date_time),
+            parameter TEXT NOT NULL,
+            unit_name TEXT,
+            latest_reading REAL,                       -- from latest reading for this measure, updated when new readings are inserted
+            last_updated_timestamp TEXT,                -- 
+            UNIQUE(station_reference, parameter),
             FOREIGN KEY(station_reference)
                 REFERENCES station(station_reference)
                 ON DELETE CASCADE
         );
+        COMMIT;
     `);
 
     db.exec(`
-        CREATE TABLE IF NOT EXISTS sync_state (
-            key TEXT PRIMARY KEY,
-            value TEXT
+        BEGIN IMMIDIATE;
+        CREATE TABLE IF NOT EXISTS area (
+            fwd_code TEXT PRIMARY KEY,
+            latitude REAL NOT NULL,
+            longitude REAL NOT NULL
         );
+        COMMIT;
+    `);
+
+    db.exec(`
+        BEGIN IMMIDIATE;
+        CREATE TABLE IF NOT EXISTS warnings (
+            id INTEGER AUTOINCREMENT PRIMARY KEY,
+            flood_area_id TEXT,
+            latitude REAL NOT NULL,
+            longitude REAL NOT NULL,
+            severity INT NOT NULL,
+            FOREIGN KEY (flood_area_id)
+                REFERENCES area(fwd_code)
+                ON DELETE CASCADE
+        );
+        COMMIT;
     `);
 }
 

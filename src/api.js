@@ -1,6 +1,7 @@
 const england_flood_warning_api_url = "https://environment.data.gov.uk/flood-monitoring/id/floods/?min-severity=3";
 const england_flood_area_api_url = "https://environment.data.gov.uk/flood-monitoring/id/floodAreas/?_limit=1000000";
 const england_flood_stations_url = "https://environment.data.gov.uk/flood-monitoring/id/stations/";
+const england_flood_measures_url = "https://environment.data.gov.uk/flood-monitoring/id/measures?parameter=level"; // only get level measures for now as they seem most useful, but can set it up in a way to get all measure types.
 // This uses Environment Agency flood and river level data from the real-time data API (Beta)
 
 const wales_flood_warning_api_url = "https://api.naturalresources.wales/floodwarnings/v3/all?"
@@ -37,3 +38,9 @@ export async function stationData() {
     return await fetch(england_flood_stations_url)
     .then(response => {return response.json()})
 };
+
+// Access the england flood measures data API endpoint
+export async function measureData() {
+    return await fetch(england_flood_measures_url)
+    .then(response => {return response.json()})
+}

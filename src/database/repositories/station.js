@@ -1,10 +1,8 @@
-// this repository module creates an interface with prepared statements that can talk with the database's station table. 
-// makes it safer than copying raw SQL everywhere.
 
 function createStationRepository(db) {
 
     const insertStatement = db.prepare(`
-        INSERT OR IGNORE INTO station
+        INSERT OR REPLACE INTO station
         (station_reference, label, river_name, latitude, longitude)
         VALUES (?, ?, ?, ?, ?);
     `);

@@ -15,8 +15,15 @@ require("dotenv").config();
 const apiKey = process.env.API_KEY;
 
 // Initialises the database
-const Database = require("better-sqlite3");
-const db = new Database('IIFStationData.db');
+const mysql = require("mysql");
+const dbPass = process.env.DB_PASS;
+
+let databaseConnection = mysql.createConnection({
+    host:"127.0.0.1",
+    user:"isitfloodedUser",
+    password: dbPass,
+    database: "isitflooded"
+});
 
 // Initialises the server with CORS availability
 const { Server } = require("socket.io");
@@ -40,6 +47,13 @@ io.on("connection", connected);
 server.listen(PORT, () => {
     console.log(`CORS-enabled web server is listening on port ${PORT}`);
 });
+
+// Connects to the database to perform the database actions - Should be repeated if we need database queries elsewhere
+databaseConnection.connect(function (err){
+    if(err) throw err;
+
+    console.log("Connected");
+})
 
 // The defined callback function for the connected client
 async function connected(socket){

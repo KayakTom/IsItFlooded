@@ -1,5 +1,3 @@
-//fixed modal and cross colour on donation page, red cross hyperlink since iframe won't work, floodline numbers, map search
-//city csv from https://simplemaps.com/data/uk-cities
 let satelliteStyle = {
             "version": 8,
             "sources": {
@@ -43,15 +41,24 @@ map.addControl(mapControl);
 // const popup = new maplibregl.Popup({offset: 40})
 //     .setText('Example for site information. Could possibly add hyperlinks here for other pages.');
 
+let lowMarkers = [];
+let lowMark = true;
+let medMarkers = [];
+let medMark = true;
+let sevMarkers = [];
+let sevMark = true;
+
 // Only one marker truly displayed on map, not all of them
 function markerCreation(markerData){
     markers = [];
     let markerIcon, popup;
+    let severe = 0;
 
     // Extracts the flood warning data from the dictionary sent from the server for the relevant severity of flood
     for (let i = 0; i < markerData.length; i++){
         switch(markerData[i].severity){
             case 1: 
+                severe = 1;
                 // Creates the severe marker image element
                 const imgSev = document.createElement("Img");
                 imgSev.alt = "Low Severity Flood Warning";
@@ -74,7 +81,8 @@ function markerCreation(markerData){
 
                 break;
                 
-            case 2: 
+            case 2:
+                severe = 2;
                 // Creates the medium marker image element
                 const imgMed = document.createElement("Img");
                 imgMed.alt = "Low Severity Flood Warning";
@@ -98,6 +106,7 @@ function markerCreation(markerData){
                 break;
                 
             case 3: 
+                severe = 3;
                 // Creates the low marker image element
                 const imgLow = document.createElement("Img");
                 imgLow.alt = "Low Severity Flood Warning";
@@ -135,6 +144,10 @@ function markerCreation(markerData){
         .addTo(map);
 
         markers.push(newMarker);
+
+        if(severe == 1){lowMarkers.push(newMarker)} //high
+        else if(severe == 2) {lowMarkers.push(newMarker)} //medium
+        else if(severe == 3) {lowMarkers.push(newMarker)} //low
     }
 }
 /* Creates the severe marker image element
@@ -340,18 +353,38 @@ function travelto(){
     if(valid == false){
         alert("Invalid location.");
     }
+}
 
-    /*if(user_search == "Lancaster"){
-        map.flyTo({
-            center: [-2.7992930453615545, 54.0449047526189],
-            essential: true // this animation is considered essential with respect to prefers-reduced-motion
-        });
-    } else if (user_search == "Manchester") {
-        map.flyTo({
-            center: [-2.2425040724763208, 53.48020257735168],
-            essential: true // this animation is considered essential with respect to prefers-reduced-motion
-        });
-    } else {
-        alert("Invalid location");
-    }*/
+function toggleMarkers(sev){
+    if(sev == 1){ //high
+        for(let i = 0; i < sevMarkers.length; i++){
+            if(sevMark){ //if the markers are visible
+                sevMarkers[i].remove();
+            }
+            else{
+                sevMarkers[i].addTo(map);
+            }
+        }
+        sevMark = !(sevMark);
+    } else if(sev == 2){ //medium
+        for(let i = 0; i < medMarkers.length; i++){
+            if(medMark){ //if the markers are visible
+                medMarkers[i].remove();
+            }
+            else{
+                medMarkers[i].addTo(map);
+            }
+        }
+        medMark = !(medMark);
+    } else if(sev == 3){ //low
+        for(let i = 0; i < lowMarkers.length; i++){
+            if(lowMark){ //if the markers are visible
+                lowMarkers[i].remove();
+            }
+            else{
+                lowMarkers[i].addTo(map);
+            }
+        }
+        lowMark = !(lowMark);
+    }
 }

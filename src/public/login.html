@@ -1,29 +1,38 @@
 <html>
-    <head>
-        <meta property="og:description" content="Use extrusions to display buildings' height in 3D." />
-        <meta charset='utf-8'>
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link rel='stylesheet' href='https://unpkg.com/maplibre-gl@5.17.0/dist/maplibre-gl.css' />
-        <script src='https://unpkg.com/maplibre-gl@5.17.0/dist/maplibre-gl.js'></script>
+<head>
+    <meta charset='utf-8'>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>IIFLoginPage</title>
+
+    <link rel="stylesheet" href="CSS/mainstyle.css">
+</head>
+
+<body>
+    <div class="header">
+        <img src="Images/logo.png" class="logo">
+    </div>
+
+    <div class="container login">
         
-        <title>IIFLoginPage</title>
-        <link rel="stylesheet" href="CSS/mainstyle.css">
-    </head>
-    <body>
-        <div class="header">
-            <img src="Images/logo.png" class="logo"></img>
-        </div>
-        <div class="container login">
-            <form class="login">
-                <label><b>Email</b></label>
-                <input type="email" placeholder="Enter your email" required>
-                <label><b>Password</b></label>
-                <input type="password" placeholder="Enter your password" required>
-                <span>Forgot <a href="#">password?</a></span>
-                <button class="buttn" type="submit">Login/Signup</button><br>
-            </form>
-            <button class="cont" onclick="toMain()">Continue without logging in</button>
-        </div>
-        <script src="JS/login.js"></script>
-    </body>
+        <form id="loginForm" class="login" onsubmit="return handleLogin(event)">
+    <label><b>Email</b></label>
+    <input id="email" type="email" placeholder="Enter your email" required>
+
+    <label><b>Password</b></label>
+    <input id="password" type="password" placeholder="Enter your password" required>
+
+    <span>Forgot <a href="#">password?</a></span>
+
+    <button class="buttn" type="submit">Login</button><br>
+        </form>
+
+        <button class="cont" onclick="toMain()">Continue without logging in</button>
+
+        <p style="text-align:center; margin-top:10px;">
+            Don’t have an account? <a href="register.html">Register</a>
+        </p>
+    </div>
+
+    <script src="JS/login.js"></script>
+</body>
 </html>

@@ -18,26 +18,24 @@ html, body, #map { height: 100%; }
     z-index: 1000;
 }
 .options label {
+    text-decoration: overline;
     font-size: 1.7em;
     padding: 20px;
     color: #ffffff;
     transition: 0.5s;
 }
-.options .back{
-    color: black;
-}
-.options .back:hover {
-    font-size: 1.9em;
-    color: white;
-}
 .options .backbg {
     width: 100%;
     padding: 20px;
-    background-color: yellow;
+    background-color: white;
+    color: black;
+    font-size: 1.7em;
     transition: 0.5s;
 }
 .options .backbg:hover {
     background-color: blue;
+    color: white;
+    font-size: 1.9em;
 }
 .options button {
     font-size: 1.2em; text-decoration: none;
@@ -60,13 +58,13 @@ html, body, #map { height: 100%; }
     margin: auto;
     transition: 0.25s;
     z-index: 1000;
-} .close:hover {font-size: 60px;}
+} .close:hover { color: #ffff00; font-size: 60px;}
 
 .open {
     color: #000000;
     position: absolute; 
     top: 0; 
-    left: 0;
+    left: 2%;
     font-size: 50px;
     margin: auto;
     cursor: pointer;
@@ -80,4 +78,27 @@ html, body, #map { height: 100%; }
     color: black;
     border-radius: 5px;
     padding: 10px;
+}
+div.searchbar{ position: absolute; z-index: 1000; top: 2%; left: 25%; width:50%; 
+    display: flex; align-items: center; justify-content: center;
+}
+div.searchbar input[type=text] {
+    float: left;
+    background: white;
+    color: black;
+    font-size: 17px;
+    width: 80%;
+    padding: 10px;
+    border: 1px solid black;
+}
+div.searchbar button {
+    float: left;
+    padding: 10px;
+    background: #002e59;
+    color: rgba(255,255,255, 1);
+    font-size: 17px;
+    width: 20%;
+    border: 1px solid black;
+    border-left: none;
+    cursor: pointer;
 }

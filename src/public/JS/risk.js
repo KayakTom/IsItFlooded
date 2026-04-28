@@ -1,5 +1,8 @@
 function beforeFlood(){
-    
+    window.open("https://nationalfloodforum.org.uk/?page_id=3349", "_blank")
+}
+function duringFlood(){
+    window.open("https://nationalfloodforum.org.uk/?page_id=3353", "_blank")
 }
 function afterFlood(){
     window.open("https://naturalresources.wales/flooding/what-to-do-after-a-flood?lang=en", "_blank")

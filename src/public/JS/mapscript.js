@@ -1,14 +1,43 @@
+//finished donation page info, added links to flood risk info, added satellite style
+//added search bar (only works with 2 locations, needs to check for locations in database)
+let satelliteStyle = {
+            "version": 8,
+            "sources": {
+                "satellite": {
+                    "type": "raster",
+                    "tiles": [
+                        "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2020_3857/default/g/{z}/{y}/{x}.jpg"
+                    ],
+                    "tileSize": 256
+                }
+            },
+            "layers": [{
+                "id": "satellite",
+                "type": "raster",
+                "source": "satellite"
+            }]
+        }
+
 let markers = [];
 
 let map = new maplibregl.Map({
       style: `https://tiles.openfreemap.org/styles/bright`, //bright, positron
-      center: [-2.54204416515, 54.0021959912], 
-      zoom: 5.5,
+      center: [-2.7992930453615545, 54.0449047526189], 
+      zoom: 15, //5.5
       pitch: 45,
       bearing: -17.6,
       container: 'map',
       canvasContextAttributes: {antialias: true}
   });
+
+let mapControl = new maplibregl.NavigationControl({
+        visualizePitch: true,
+        visualizeRoll: true,
+        showZoom: true,
+        showCompass: true
+    });
+
+map.addControl(mapControl);
 
 // create the popup
 // const popup = new maplibregl.Popup({offset: 40})
@@ -212,14 +241,51 @@ function backToMain(){
 function changePositron(){
     document.getElementById("positron").style.backgroundColor = "blue";
     document.getElementById("positron").style.color = "white";
+
     document.getElementById("bright").style.backgroundColor = "white";
     document.getElementById("bright").style.color = "black";
+
+    document.getElementById("satellite").style.backgroundColor = "white";
+    document.getElementById("satellite").style.color = "black";
     map.setStyle(`https://tiles.openfreemap.org/styles/positron`)
 }
 function changeBright(){
     document.getElementById("positron").style.backgroundColor = "white";
     document.getElementById("positron").style.color = "black";
+
     document.getElementById("bright").style.backgroundColor = "blue";
     document.getElementById("bright").style.color = "white";
+
+    document.getElementById("satellite").style.backgroundColor = "white";
+    document.getElementById("satellite").style.color = "black";
     map.setStyle(`https://tiles.openfreemap.org/styles/bright`)
+}
+function changeSat(){
+    document.getElementById("positron").style.backgroundColor = "white";
+    document.getElementById("positron").style.color = "black";
+
+    document.getElementById("bright").style.backgroundColor = "white";
+    document.getElementById("bright").style.color = "black";
+
+    document.getElementById("satellite").style.backgroundColor = "blue";
+    document.getElementById("satellite").style.color = "white";
+    map.setStyle(satelliteStyle)
+}
+
+function travelto(){
+    var user_search = document.getElementById("searchdata").value;
+    //needs to check for cities/towns and travel to its coords if valid
+    if(user_search == "Lancaster"){
+        map.flyTo({
+            center: [-2.7992930453615545, 54.0449047526189],
+            essential: true // this animation is considered essential with respect to prefers-reduced-motion
+        });
+    } else if (user_search == "Manchester") {
+        map.flyTo({
+            center: [-2.2425040724763208, 53.48020257735168],
+            essential: true // this animation is considered essential with respect to prefers-reduced-motion
+        });
+    } else {
+        alert("Invalid location");
+    }
 }

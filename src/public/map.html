@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta property="og:description" content="Use extrusions to display buildings' height in 3D." />
+  <meta property="og:description" content="Use extrusions to display buildings' height in 3D."/>
   <meta charset='utf-8'>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel='stylesheet' href='https://unpkg.com/maplibre-gl@5.17.0/dist/maplibre-gl.css' />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel='stylesheet' href='https://unpkg.com/maplibre-gl@5.17.0/dist/maplibre-gl.css'/>
   <script src='https://unpkg.com/maplibre-gl@5.17.0/dist/maplibre-gl.js'></script>
 
   <script src="https://cdn.socket.io/4.8.1/socket.io.min.js" integrity="sha384-mkQ3/7FUtcGyoppY6bz/PORYoGqOl7/aSUMn2ymDOJcapfS6PHqxhRTMh1RR0Q6+" crossorigin="anonymous"></script>
@@ -12,16 +13,33 @@
   <title>FloodMap</title>
   <link rel="stylesheet" href="CSS/mapstyle.css">
 </head>
-<body>
+<body onload="addDropdowns()">
   <div id="mapoptions" class="options">
     <a class="close" onclick="closeOp()">&times;</a>
-    <span class="backbg" onclick="backToMain()"><label class="back" onclick="backToMain()"><b>Home</b></label></span>
+    <br>
+    <span class="backbg" onclick="backToMain()"><b>Home</b></span>
     <label><b>Appearance</b></label>
-    <button id="positron" onclick="changePositron()">Positron</button>
     <button id="bright" onclick="changeBright()">Bright</button>
+    <button id="positron" onclick="changePositron()">Positron</button>
+    <button id="satellite" onclick="changeSat()">Satellite</button>
+    <label><b>Toggle Severity</b></label>
+    <button onclick="toggleMarkers(1)">High</button>
+    <button onclick="toggleMarkers(2)">Medium</button>
+    <button onclick="toggleMarkers(3)">Low</button>
+
   </div>
-  <span class="open" onclick="openOp()">&#9776;</span>
-  <div id="map"></div>
+  
+  <div class="searchbar">
+    <input onclick="setdropdown('block')" type="text" id="searchdata" placeholder="Search for a city or town in England/Scotland/N.Ireland..." onkeyup="filterDrops()">
+    <button type="submit" onclick="travelto()"><i class="fa fa-search"></i></button>
+    <div id="locdropdown">
+
+    </div>
+  </div>
+  
+  <span id="openoptions" class="open" onclick="openOp()">&#9776;</span>
+  <div id="map" onclick="setdropdown('none')"></div>
+<script src="JS/cities.js"></script>
 <script src="JS/mapscript.js"></script>
 <script src="JS/script.js"></script>
 </body>

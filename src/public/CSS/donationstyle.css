@@ -1,8 +1,11 @@
-body { margin: 0; padding: 30; height: 100%; background: linear-gradient(180deg, #67bed9, #002e59);
+body { margin: 0; padding: 30; height: 100vh; background: linear-gradient(180deg, #67bed9, #002e59);
+    background-attachment: fixed;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     align-items: center;
+    gap: 50px;
+    overflow: auto;
 }
 
 .header {
@@ -47,17 +50,20 @@ body { margin: 0; padding: 30; height: 100%; background: linear-gradient(180deg,
 }
 
 .donation {
-    width: 100%;
-    background: linear-gradient(90deg, #38d1ff, #000000, #e0c600);
+    width: 80%;
     color: #ffffff;
+    border: 2px solid #000000;
+    border-radius: 25px;
+    box-shadow: 10px 20px #000000;
     display: flex;
     flex-direction: row;
     align-items: center; justify-content: space-between;
     padding: 30px;
+    text-align: center;
 }
-.A { background: linear-gradient(90deg, #38d1ff, #000000, #e0c600);}
-.B { background: linear-gradient(90deg, #dc0000, #000000, #38d1ff);}
-.C { background: linear-gradient(90deg, #38d1ff, #000000, #00e000);}
+.Res { background: linear-gradient(90deg, #38d1ff, #000000, #e0c600);}
+.Cross { background: linear-gradient(90deg, #dc0000, #000000, #38d1ff);}
+.Caf { background: linear-gradient(90deg, #38d1ff, #000000, #00e000);}
 .icons {
     display: flex;
     flex-direction: column;
@@ -85,32 +91,33 @@ button {
 }
 button:hover {background: black; color: white; }
 
-.modal {
+#modal {
     display: flex;
     justify-content: center;
     align-items: center;
     display: none;
     left: 0; top: 0;
-    position: absolute;
+    position: fixed;
     overflow: auto;
     margin: auto;
     width: 100%;
     height: 100%;
     z-index: 500;
-    background-color: rgba(0, 0, 0, 0.3);
+    background-color: rgba(0, 0, 0, 0.75);
+    padding: 50px;
 }
 .close {
     color: #ffffff;
     position: absolute;
     top: 0; left: 0;
     font-size:60px;
-    padding: 60px;
+    padding: 50px;
     transition: 0.25s;
     z-index: 1000;
 } .close:hover {font-size: 70px;}
 iframe{
-    position: absolute;
-    top: 17%; left: 17%;
+    display: block;
+    margin: auto;
     min-width: 700px;
     min-height: 700px;
 }

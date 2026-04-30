@@ -7,7 +7,6 @@
 
 function createSchema(db) {
     db.exec(`
-        BEGIN IMMIDIATE;
         CREATE TABLE IF NOT EXISTS station (
             station_reference TEXT PRIMARY KEY,
             label TEXT,
@@ -15,11 +14,7 @@ function createSchema(db) {
             latitude REAL NOT NULL,
             longitude REAL NOT NULL
         );
-        COMMIT;
-    `);
 
-    db.exec(`
-        BEGIN IMMIDIATE;
         CREATE TABLE IF NOT EXISTS measure (
             station_reference TEXT NOT NULL,
             parameter TEXT NOT NULL,
@@ -31,32 +26,20 @@ function createSchema(db) {
                 REFERENCES station(station_reference)
                 ON DELETE CASCADE
         );
-        COMMIT;
-    `);
 
-    db.exec(`
-        BEGIN IMMIDIATE;
         CREATE TABLE IF NOT EXISTS area (
             fwd_code TEXT PRIMARY KEY,
             latitude REAL NOT NULL,
             longitude REAL NOT NULL
         );
-        COMMIT;
-    `);
 
-    db.exec(`
-        BEGIN IMMIDIATE;
-        CREATE TABLE IF NOT EXISTS warnings (
-            id INTEGER AUTOINCREMENT PRIMARY KEY,
-            flood_area_id TEXT,
-            latitude REAL NOT NULL,
-            longitude REAL NOT NULL,
+        CREATE TABLE IF NOT EXISTS warning (
+            flood_area_id TEXT PRIMARY KEY,
             severity INT NOT NULL,
             FOREIGN KEY (flood_area_id)
                 REFERENCES area(fwd_code)
                 ON DELETE CASCADE
         );
-        COMMIT;
     `);
 }
 

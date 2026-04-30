@@ -3,15 +3,13 @@ function createWarningRepository(db) {
 
     const insertStatement = db.prepare(`
         INSERT OR REPLACE INTO warning
-        (flood_area_id, latitude, longitude, severity)
-        VALUES (?, ?, ?, ?);
+        (flood_area_id, severity)
+        VALUES (?, ?);
     `);
 
     function insert(warning) {
         insertStatement.run(
             warning.flood_area_id,
-            warning.latitude,
-            warning.longitude,
             warning.severity
         );
     };
@@ -26,9 +24,10 @@ function createWarningRepository(db) {
         insertManyTransaction(warnings);
     }
 
+    // usage to get all warnings would be something like: warnings = warningRepository.getAll() and then you can do whatever you want with the warnings array
     function getAll() {
         return db.prepare(`
-            SELECT * FROM station
+            SELECT * FROM warning
         `).all();
     }
 

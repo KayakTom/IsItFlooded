@@ -24,6 +24,7 @@ async function main(db, api) {
     const warningData = await api.englandFloodWarningData();
     loadWarnings(db, warningData, validAreas);
     
+    // example useage
     const warnRepo = createWarningRepository(db);
     const warnings = await warnRepo.getAll();
     console.log(warnings[1]);

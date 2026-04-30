@@ -21,7 +21,7 @@ let markers = [];
 let map = new maplibregl.Map({
       style: `https://tiles.openfreemap.org/styles/bright`, //bright, positron
       center: [-2.5414, 54.0036], 
-      zoom: 15, //5.5
+      zoom: 5,
       pitch: 45,
       bearing: -17.6,
       container: 'map',

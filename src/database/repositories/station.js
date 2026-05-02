@@ -1,50 +1,35 @@
 
 function createStationRepository(db) {
 
-    const insertStatement = db.prepare(`
-        INSERT OR REPLACE INTO station
-        (station_reference, label, river_name, latitude, longitude)
-        VALUES (?, ?, ?, ?, ?);
-    `);
+    async function insertMany(stations) {
+        if (stations.length === 0) return;
 
-    function insert(station) {
-        insertStatement.run(
-            station.reference,
-            station.label,
-            station.river_name,
-            station.latitude,
-            station.longitude
-        );
+        const values = stations.map(s => [
+            s.reference,
+            s.label,
+            s.river_name,
+            s.latitude,
+            s.longitude
+        ]);
+
+        await db.promise().query(`
+            INSERT INTO station (station_reference, label, river_name, latitude, longitude)
+            VALUES ?
+            ON DUPLICATE KEY UPDATE
+                label = VALUES(label),
+                river_name = VALUES(river_name),
+                latitude = VALUES(latitude),
+                longitude = VALUES(longitude)
+        `, [values]);
     }
 
-    // sqlite likes prepared transactions when inserting many
-    // it is better for performance and eliminates mis-writes.
-    const insertManyTransaction = db.transaction((stations) => {
-        for (const station of stations) {
-            insert(station);
-        }
-    });
-
-    function insertMany(stations) {
-        insertManyTransaction(stations);
-    }
-
-    function getByReference(reference) {
-        return db.prepare(`
-            SELECT * FROM station WHERE station_reference = ?
-        `).get(reference);
-    }
-
-    function getAll() {
-        return db.prepare(`
-            SELECT * FROM station
-        `).all();
+    async function getAll() {
+        const [rows] = await db.promise().query(`SELECT * FROM station`);
+        return rows;
     }
 
     return {
-        insert,
         insertMany,
-        getByReference,
         getAll
     };
 }

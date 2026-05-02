@@ -1,38 +1,26 @@
 
 function createAreaRepository(db) {
 
-    const insertStatement = db.prepare(`
-        INSERT OR REPLACE INTO area
-        (fwd_code, latitude, longitude)
-        VALUES (?, ?, ?);
-    `);
+    async function insertMany(areas) {
+        if (areas.length === 0) return;
+        
+        const values = areas.map(a => [a.fwd_code, a.latitude, a.longitude]);
 
-    function insert(area) {
-        insertStatement.run(
-            area.fwd_code,
-            area.latitude,
-            area.longitude
-        )
+        await db.promise().query(`
+            INSERT INTO area (fwd_code, latitude, longitude)
+            VALUES ?
+            ON DUPLICATE KEY UPDATE
+                latitude = VALUES(latitude),
+                longitude = VALUES(longitude)
+        `, [values]);
     }
 
-    const insertManyTransaction = db.transaction((areas) => {
-        for (const area of areas) {
-            insert(area);
-        }
-    });
-
-    function insertMany(areas) {
-        insertManyTransaction(areas);
-    }
-
-    function getAll() {
-        return db.prepare(`
-            SELECT * FROM station
-        `).all();
+    async function getAll() {
+        const [rows] = await db.promise().query(`SELECT * FROM area`);
+        return rows;
     }
 
     return {
-        insert,
         insertMany,
         getAll
     };

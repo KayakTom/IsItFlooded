@@ -15,7 +15,7 @@ require("dotenv").config();
 const apiKey = process.env.API_KEY;
 
 // Initialises the database
-const mysql = require("mysql");
+const mysql = require("mysql2");
 const dbPass = process.env.DB_PASS;
 
 let databaseConnection = mysql.createConnection({
@@ -213,6 +213,6 @@ async function extractFloodData(){
     return floodData;
 }
 
-function database(){
-    DB.main(db, API);
+function database(databaseConnection){
+    DB.main(databaseConnection, API);
 }

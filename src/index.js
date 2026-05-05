@@ -15,8 +15,15 @@ require("dotenv").config();
 const apiKey = process.env.API_KEY;
 
 // Initialises the database
-const Database = require("better-sqlite3");
-const db = new Database('IIFStationData.db');
+const mysql = require("mysql2");
+const dbPass = process.env.DB_PASS;
+
+let databaseConnection = mysql.createConnection({
+    host:"127.0.0.1",
+    user:"isitfloodedUser",
+    password: dbPass,
+    database: "isitflooded"
+});
 
 // Initialises the server with CORS availability
 const { Server } = require("socket.io");
@@ -41,6 +48,15 @@ server.listen(PORT, () => {
     console.log(`CORS-enabled web server is listening on port ${PORT}`);
 });
 
+// Connects to the database to perform the database actions - Should be repeated if we need database queries elsewhere
+databaseConnection.connect(function (err){
+    if(err) throw err;
+
+    console.log("Connected");
+})
+
+database(databaseConnection);
+
 // The defined callback function for the connected client
 async function connected(socket){
     connections.push(socket.id);
@@ -52,8 +68,6 @@ async function connected(socket){
     
     // Sends the data to the warnings event for the front end to use
     socket.emit("warnings", sendData);
-
-    database();
 
     // Updates the flood warning data every hour (3.6 million milliseconds)
     setInterval(
@@ -199,6 +213,6 @@ async function extractFloodData(){
     return floodData;
 }
 
-function database(){
-    DB.main(db, API);
+function database(databaseConnection){
+    DB.main(databaseConnection, API);
 }

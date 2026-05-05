@@ -55,6 +55,8 @@ databaseConnection.connect(function (err){
     console.log("Connected");
 })
 
+database(databaseConnection);
+
 // The defined callback function for the connected client
 async function connected(socket){
     connections.push(socket.id);
@@ -66,8 +68,6 @@ async function connected(socket){
     
     // Sends the data to the warnings event for the front end to use
     socket.emit("warnings", sendData);
-
-    database();
 
     // Updates the flood warning data every hour (3.6 million milliseconds)
     setInterval(

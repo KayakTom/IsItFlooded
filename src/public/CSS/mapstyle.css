@@ -75,10 +75,36 @@ html, body, #map { height: 100%; }
 } .open:hover {font-size: 60px;}
 
 .maplibregl-popup-content {
-    background-color: #1BDEDE;
+    background-color: #E8F4F8;
     color: black;
     border-radius: 5px;
     padding: 10px;
+    text-align: center;
+
+}
+
+.maplibregl-popup-anchor-bottom .maplibregl-popup-tip,
+.maplibregl-popup-anchor-bottom-left .maplibregl-popup-tip,
+.maplibregl-popup-anchor-bottom-right .maplibregl-popup-tip
+{
+    border-top-color: #E8F4F8;
+}
+
+.maplibregl-popup-anchor-top .maplibregl-popup-tip,
+.maplibregl-popup-anchor-top-left .maplibregl-popup-tip,
+.maplibregl-popup-anchor-top-right .maplibregl-popup-tip
+{
+    border-bottom-color: #E8F4F8;
+}
+
+.maplibregl-popup-anchor-left .maplibregl-popup-tip
+{
+    border-right-color: #E8F4F8;
+}
+
+.maplibregl-popup-anchor-right .maplibregl-popup-tip
+{
+    border-left-color: #E8F4F8;
 }
 div.searchbar{ position: absolute; z-index: 1000; top: 2%; left: 25%; width:50%; 
     display: flex; flex-wrap: wrap; align-items: center; justify-content: center;

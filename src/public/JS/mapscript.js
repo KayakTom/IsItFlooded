@@ -20,8 +20,8 @@ let markers = [];
 
 let map = new maplibregl.Map({
       style: `https://tiles.openfreemap.org/styles/bright`, //bright, positron
-      center: [-2.8014, 54.0489], 
-      zoom: 15, //5.5
+      center: [-2.5414, 54.0036], 
+      zoom: 5,
       pitch: 45,
       bearing: -17.6,
       container: 'map',
@@ -37,10 +37,6 @@ let mapControl = new maplibregl.NavigationControl({
 
 map.addControl(mapControl);
 
-// create the popup
-// const popup = new maplibregl.Popup({offset: 40})
-//     .setText('Example for site information. Could possibly add hyperlinks here for other pages.');
-
 let lowMarkers = [];
 let lowMark = true;
 let medMarkers = [];
@@ -50,7 +46,6 @@ let sevMark = true;
 
 // Only one marker truly displayed on map, not all of them
 function markerCreation(markerData){
-    markers = [];
     let markerIcon, popup;
     let severe = 0;
 
@@ -130,9 +125,6 @@ function markerCreation(markerData){
 
                 break;
         }
-        
-        
-        // .setText("Hello I am a popup")
 
         // Sets up the new marker with the required data
         const newMarker = new maplibregl.Marker({
@@ -143,10 +135,8 @@ function markerCreation(markerData){
         .setPopup(popup)
         .addTo(map);
 
-        markers.push(newMarker);
-
-        if(severe == 1){lowMarkers.push(newMarker)} //high
-        else if(severe == 2) {lowMarkers.push(newMarker)} //medium
+        if(severe == 1){sevMarkers.push(newMarker)} //high
+        else if(severe == 2) {medMarkers.push(newMarker)} //medium
         else if(severe == 3) {lowMarkers.push(newMarker)} //low
     }
 }

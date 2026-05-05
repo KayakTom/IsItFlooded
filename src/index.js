@@ -2,17 +2,29 @@ let connections = [];
 
 // Acquires the respective nodeJS packages
 const API = require("./api.js");
-const DB = require("./init_db.js")
+const DB = require("./init_db.js");
+const AUTH = require("./auth.js");
 
 const path = require("path");
 const express = require("express");
 const http = require("http");
 
 const app = express();
+app.use(express.json());
 const fs = require("fs").promises;
 
 require("dotenv").config();
 const apiKey = process.env.API_KEY;
+
+// Initialises the server with CORS availability
+const { Server } = require("socket.io");
+const server = http.createServer(app);
+const io = new Server(server, {
+    cors: {
+        origin: process.env.NODE_ENV == "production" ? false :
+        ["http://localhost:5500", "http://127.0.0.1:5500"]
+    }
+});
 
 // Initialises the database
 const mysql = require("mysql2");
@@ -25,15 +37,13 @@ let databaseConnection = mysql.createConnection({
     database: "isitflooded"
 });
 
-// Initialises the server with CORS availability
-const { Server } = require("socket.io");
-const server = http.createServer(app);
-const io = new Server(server, {
-    cors: {
-        origin: process.env.NODE_ENV == "production" ? false :
-        ["http://localhost:5500", "http://127.0.0.1:5500"]
-    }
-});
+// Initialise the authentication system
+const bcrypt = require("bcrypt");
+const nodemailer = require("nodemailer");
+
+console.log("Registration...")
+AUTH.registration(app, databaseConnection);
+AUTH.login(app, databaseConnection);
 
 // Connects the frontend "public" folder to the backend server
 app.use(express.static(path.join(__dirname, "public")));

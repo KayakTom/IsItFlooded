@@ -1,10 +1,10 @@
 async function handleLogin(event) {
     event.preventDefault();
 
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value.trim();
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
 
-    const response = await fetch("login.php", {
+    const response = await fetch("http://localhost:3000/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password })
@@ -13,9 +13,10 @@ async function handleLogin(event) {
     const result = await response.json();
 
     if (result.success) {
-        localStorage.setItem("currentUser", JSON.stringify(result.user));
+        localStorage.setItem("pendingUserId", result.userId);
         window.location.href = "main.html";
-    } else {
-        alert(result.message);
+        return;
     }
+
+    alert(result.message);
 }

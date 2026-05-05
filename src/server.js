@@ -73,34 +73,6 @@ app.post("/login", (req, res) => {
     }
 });
 
-        // ⭐ Tell frontend to go to OTP page
-        res.json({ success: true, message: "OTP sent", userId: user.id });
-    });
-});
-
-// ⭐ VERIFY OTP (Step 2)
-app.post("/verify-otp", (req, res) => {
-    const { userId, otp } = req.body;
-
-    const sql = "SELECT * FROM users WHERE id = ?";
-    db.query(sql, [userId], (err, results) => {
-        if (err || results.length === 0) {
-            return res.json({ success: false, message: "User not found" });
-        }
-
-        const user = results[0];
-
-        if (user.otp_code !== otp) {
-            return res.json({ success: false, message: "Invalid OTP" });
-        }
-
-        if (new Date() > new Date(user.otp_expires)) {
-            return res.json({ success: false, message: "OTP expired" });
-        }
-
-        // ⭐ Clear OTP after success
-        const clearSql = "UPDATE users SET otp_code = NULL, otp_expires = NULL WHERE id = ?";
-        db.query(clearSql, [userId]);
 
         // ⭐ Login complete
         res.json({

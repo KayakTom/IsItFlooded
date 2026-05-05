@@ -14,7 +14,7 @@ async function handleLogin(event) {
 
     if (result.success) {
         localStorage.setItem("pendingUserId", result.userId);
-        window.location.href = "otp.html";
+        window.location.href = "main.html";
         return;
     }
 

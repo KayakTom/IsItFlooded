@@ -428,3 +428,7 @@ function filterDrops(){
         }
     }
 }
+
+function tutopage(){
+    location.href = "tuto.html"
+}

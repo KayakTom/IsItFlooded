@@ -1,0 +1,86 @@
+<html> <!--http://localhost:5500/main.html-->
+    <head>
+        <meta property="og:description" content="Use extrusions to display buildings' height in 3D." />
+        <meta charset='utf-8'>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel='stylesheet' href='https://unpkg.com/maplibre-gl@5.17.0/dist/maplibre-gl.css' />
+        <script src='https://unpkg.com/maplibre-gl@5.17.0/dist/maplibre-gl.js'></script>
+        <script src="https://cdn.socket.io/4.8.1/socket.io.min.js" integrity="sha384-mkQ3/7FUtcGyoppY6bz/PORYoGqOl7/aSUMn2ymDOJcapfS6PHqxhRTMh1RR0Q6+" crossorigin="anonymous"></script>
+        
+        <title>IsItFlooding</title>
+        <link rel="stylesheet" href="CSS/tutorial.css">
+    </head>
+    <body>
+        <div class="header">
+            <img src="Images/logo.png" class="logo"></img>
+            <ul class="navigation">
+                <li><a href="main.html">Home</a></li>
+                <li><a href="#" class="active">How to use</a></li>
+            </ul>
+        </div>
+        <h1>How to use?</h1>
+        <h2 class="subhead">Click for content:<br>
+            <a href="#nav">Navigation</a> |
+            <a href="#mapcon">Map Controls</a> |
+            <a href="#mapop">Map Options</a> |
+            <a href="#don">Donations</a> |
+            <a href="#fr">Flood Risks</a></h2>
+        
+        <div class="description" id="nav">
+            <h2>1. Navigation</h2>
+            <div class="gallery">
+                <img src="Images/tutorial/screen_nav.png" alt="navigation">
+            </div>
+            <p>Click on one of the headers in the top right hand side of the screen to change<br>
+                webpage. The text highlighted with a light background is the page you are on.
+            </p>
+        </div>
+        
+        <div class="description" id="mapcon">
+            <h2>2. Map Controls</h2>
+            <div class="gallery">
+                <img src="Images/tutorial/screen_search.png" alt="search bar">
+            </div>
+            <p>Type into the search bar on the map page or click on a dropdown suggestion to visit a location.</p>
+        </div>
+        
+        <div class="description" id="mapop">
+            <h2>3. Map Options</h2>
+            <div class="gallery">
+                <img src="Images/tutorial/screen_open.png" alt="open">
+                <img src="Images/tutorial/screen_close.png" alt="close">
+            </div>
+            <p>Click the three lines in the upper left corner of the screen to open the menu.<br>
+                This will open a display on the left. Click the cross in this display to close it<br>
+                or click "Home" to go back to the main page.
+            </p>
+            <div class="gallery">
+                <img src="Images/tutorial/screen_appearance.png" alt="appearance">
+                <img src="Images/tutorial/screen_toggle.png" alt="toggle">
+            </div>
+            <p>Click on 1 of the three options to change the style of the map.</p>
+        </div>
+        
+        <div class="description" id="don">
+            <h2>4. Donations</h2>
+            <div class="gallery">
+                <img src="Images/tutorial/screen_don.png" alt="donation screen">
+            </div>
+            <p>Information about the charity can be found opposite it. You can visit the website<br>
+                of the charity or donate to them by clicking their logo or "Donate".</p>
+        </div>
+        
+        <div class="description" id="fr">
+            <h2>5. Flood Risks</h2>
+            <div class="gallery">
+                <img src="Images/tutorial/screen_risk.png" alt="risk screen">
+            </div>
+            <p>Hover your mouse over pink text to access additional information. Click<br>
+                "Learn More" to access more professional, detailed information about the<br>
+                actions you can take. Click on one of the transparent circles to scroll<br>
+                horizontally to access more information on how to respond to risks.
+            </p>
+        </div>
+        <script src="JS/script.js"></script>
+    </body>
+</html>

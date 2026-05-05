@@ -1,3 +1,3 @@
 function toMain(){
-    location.href = "main.html"
+    location.href = "tuto.html"
 }

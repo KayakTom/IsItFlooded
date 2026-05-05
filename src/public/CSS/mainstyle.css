@@ -1,4 +1,7 @@
-body { margin: 0; padding: 0; height: 100%; background: linear-gradient(180deg, #67bed9, #002e59);}
+body { margin: 0; padding: 0; height: 100%; background: linear-gradient(180deg, #67bed9, #002e59); 
+    background-attachment: fixed;
+    overflow: auto;
+}
 
 .header {
     padding: 30px;
@@ -39,6 +42,12 @@ body { margin: 0; padding: 0; height: 100%; background: linear-gradient(180deg, 
     background-color: #053963;
     color: #e7f9ff;;
 }
+
+h1{
+    text-align: center; color: #053963;
+    background-color: #e7f9ff;
+    transition: 0.5s;
+} h1:hover{color: #e7f9ff; background-color: #053963;}
 
 #map {
     margin: auto;

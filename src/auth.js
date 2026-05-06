@@ -1,22 +1,4 @@
-// Register for the website
-export function registration(app, db){
-    app.post("/register", async (req, res) => {
-        const {name, email, password} = req.body;
-        const hashedPassword = await bcrypt.hash(password, 10);
-        const data = [name, email, hashedPassword, "user"];
-        
-        insertNewUser(db, userData);
-    })
-}
-
-export function login(app, db){
-    app.post("/login", (req, res) => {
-        const {email, password} = req.body;
-
-        checkUserExistence(email);
-    })
-}
-
+// Insert a new user into the database
 export async function insertNewUser(db, userData){
     const sql = "INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, ?)"
     await db.promise().query(sql, userData, (err) => {
@@ -29,10 +11,11 @@ export async function insertNewUser(db, userData){
     });
 }
 
-export async function checkUserExistence(email){
+// Check if a user already exists
+export async function checkUserExistence(email, db){
     const sql = "SELECT * FROM users WHERE email = ?"
 
-    await db.query(sql, [email], async (err, results) => {
+    await db.promise().query(sql, [email], async (err, results) => {
         if (err || results.length === 0){
             return res.json({success: false, message: "Invalid email or password"});
         }

@@ -1,4 +1,4 @@
-const socket = io("ws://localhost:5500");
+const socket = io("ws://localhost:3000");
 
 async function handleLogin(event) {
     event.preventDefault();
@@ -6,7 +6,7 @@ async function handleLogin(event) {
     const email = document.getElementById("email").value;
     const password = document.getElementById("password").value;
     
-    const response = await fetch("http://127.0.0.1:5500/src/public/login.html", {
+    const response = await fetch("http://127.0.0.1:3000/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password })

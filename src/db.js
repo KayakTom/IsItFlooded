@@ -1,10 +1,11 @@
 const mysql = require("mysql2");
+require("dotenv").config();
 
 const db = mysql.createConnection({
-    host: "localhost",        
-    user: "root",
-    password: "Lozjea#8",
-    database: "IsItFlooded"
+    host: "127.0.0.1",        
+    user: "isitfloodedUser",
+    password: process.env.DB_PASS,
+    database: "isitflooded"
 });
 
 db.connect(err => {

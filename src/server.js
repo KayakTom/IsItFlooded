@@ -4,8 +4,6 @@ const bcrypt = require("bcrypt");
 const db = require("./db");
 const nodemailer = require("nodemailer");
 
-require("dotenv").config();
-
 const app = express();
 app.use(cors());
 app.use(express.json());
@@ -13,14 +11,14 @@ app.use(express.json());
 // ⭐ Serve frontend files
 app.use(express.static("public"));
 
-// ⭐ Email transporter (use your real email + app password)
-const transporter = nodemailer.createTransport({
-    service: "gmail",
-    auth: {
-        user: "YOUR_EMAIL@gmail.com",
-        pass: "YOUR_APP_PASSWORD"
-    }
-});
+// // ⭐ Email transporter (use your real email + app password)
+// const transporter = nodemailer.createTransport({
+//     service: "gmail",
+//     auth: {
+//         user: "YOUR_EMAIL@gmail.com",
+//         pass: "YOUR_APP_PASSWORD"
+//     }
+// });
 
 // ⭐ REGISTER
 app.post("/register", async (req, res) => {
@@ -56,22 +54,22 @@ app.post("/login", (req, res) => {
             return res.json({ success: false, message: "Invalid email or password" });
         }
 
-        // ⭐ Generate OTP
-        const otp = Math.floor(100000 + Math.random() * 900000).toString();
-        const expires = new Date(Date.now() + 5 * 60 * 1000); // 5 minutes
+//         // ⭐ Generate OTP
+//         const otp = Math.floor(100000 + Math.random() * 900000).toString();
+//         const expires = new Date(Date.now() + 5 * 60 * 1000); // 5 minutes
 
-        // ⭐ Save OTP to DB
-        const updateSql = "UPDATE users SET otp_code = ?, otp_expires = ? WHERE id = ?";
-        db.query(updateSql, [otp, expires, user.id]);
+//         // ⭐ Save OTP to DB
+//         const updateSql = "UPDATE users SET otp_code = ?, otp_expires = ? WHERE id = ?";
+//         db.query(updateSql, [otp, expires, user.id]);
 
-        // ⭐ Send OTP email
-        const transporter = nodemailer.createTransport({
-        service: "gmail",
-        auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS
-    }
-});
+//         // ⭐ Send OTP email
+//         const transporter = nodemailer.createTransport({
+//         service: "gmail",
+//         auth: {
+//         user: process.env.EMAIL_USER,
+//         pass: process.env.EMAIL_PASS
+//     }
+// });
 
 
         // ⭐ Login complete

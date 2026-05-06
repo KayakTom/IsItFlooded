@@ -7,11 +7,10 @@ const AUTH = require("./auth.js");
 
 const path = require("path");
 const express = require("express");
+const cors = require("cors")
 const http = require("http");
 
 const app = express();
-app.use(express.json());
-const fs = require("fs").promises;
 
 require("dotenv").config();
 const apiKey = process.env.API_KEY;
@@ -41,14 +40,18 @@ let databaseConnection = mysql.createConnection({
 const bcrypt = require("bcrypt");
 const nodemailer = require("nodemailer");
 
-console.log("Registration...")
-AUTH.registration(app, databaseConnection);
-AUTH.login(app, databaseConnection);
-
 // Connects the frontend "public" folder to the backend server
 app.use(express.static(path.join(__dirname, "public")));
 
-const PORT = process.env.PORT || 5500;
+// Enables CORS for the middleware
+app.use(cors({origin: process.env.NODE_ENV == "production" ? false :
+        ["http://localhost:5500", "http://127.0.0.1:5500"]
+    }));
+
+// Enables use of JSON for express
+app.use(express.json());
+
+const PORT = process.env.PORT || 3000;
 
 // Connects to the database to perform the database actions - Should be repeated if we need database queries elsewhere
 databaseConnection.connect(function (err){
@@ -56,8 +59,23 @@ databaseConnection.connect(function (err){
 
     console.log("Connected");
 })
-
 database(databaseConnection);
+
+// Applies the POST requests for the frontend specific pages
+app.post("/register", async (req, res) => {
+    const {name, email, password} = req.body;
+    const hashedPassword = await bcrypt.hash(password, 10);
+    const data = [name, email, hashedPassword, "user"];
+    
+    AUTH.insertNewUser(databaseConnection, data);
+});
+
+app.post("/login", (req, res) => {
+    console.log(req.body);
+    const {email, password} = req.body;
+
+    AUTH.checkUserExistence(email, databaseConnection);
+});
 
 // Callback function for if a client is connected
 io.on("connection", connected);
@@ -70,7 +88,6 @@ server.listen(PORT, () => {
 // The defined callback function for the connected client
 async function connected(socket){
     connections.push(socket.id);
-    
     console.log(socket.id, "has connected");
 
     // Acquires the send data and exponentially waits until it is completed
@@ -120,15 +137,15 @@ async function extractFloodData(db){
 
     // Organises the wales flood warning data into the dictionary's elements
     // Adds the dictionary instance into the array of flood data
-    for (let i = 0; i < walesData.length; i++){
-        let data = {
-            id: walesData[i].properties["FWACODE"],
-            longitude: walesData[i].geometry["coordinates"][0],
-            latitude: walesData[i].geometry["coordinates"][1],
-            severity: walesData[i].properties["SEVERITYVALUE"]
-        }
-        floodData.push(data);
-    }
+    // for (let i = 0; i < walesData.length; i++){
+    //     let data = {
+    //         id: walesData[i].properties["FWACODE"],
+    //         longitude: walesData[i].geometry["coordinates"][0],
+    //         latitude: walesData[i].geometry["coordinates"][1],
+    //         severity: walesData[i].properties["SEVERITYVALUE"]
+    //     }
+    //     floodData.push(data);
+    // }
 
     return floodData;
 }

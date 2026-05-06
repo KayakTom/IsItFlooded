@@ -24,11 +24,6 @@ async function main(db, api) {
     const validAreas = loadAreas(db, areaData);
     const warningData = await api.englandFloodWarningData();
     await loadWarnings(db, warningData, validAreas);
-
-    console.log("Retrieving all warnings from the database...");
-    const warnings = await createWarningRepository(db).getAll();
-    console.log(warnings[0]);
-
 }
 
 module.exports = { main };

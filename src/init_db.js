@@ -5,6 +5,7 @@ const { loadStations }  = require('./database/load_stations');
 const { loadMeasures }  = require('./database/load_measures');
 const { loadAreas }     = require('./database/load_areas');
 const { loadWarnings }  = require('./database/load_warnings');
+const { loadWalesFloodWarnings }  = require('./database/load_wales_warnings');
 
 const { createWarningRepository } = require('./database/repositories/warning');
 const { createAreaRepository } = require('./database/repositories/area');
@@ -24,6 +25,10 @@ async function main(db, api) {
     const validAreas = loadAreas(db, areaData);
     const warningData = await api.englandFloodWarningData();
     await loadWarnings(db, warningData, validAreas);
+
+    console.log("Loading Wales Area and Warning data...");
+    const walesFloodWarningData = await api.walesFloodWarningData();
+    await loadWalesFloodWarnings(db, walesFloodWarningData);
 }
 
 module.exports = { main };

@@ -7,7 +7,7 @@ function loadWarnings(db, warningData, validAreas) {
     const warnings = prepareWarningData(warningData, validAreas);
 
     warningRepo.insertMany(warnings);
-    console.log(`Inserted ${warnings.length} warnings into the database.`);
+    console.log(`Inserted ${warnings.length} warning(s) into the database.`);
 }
 
 function prepareWarningData(warningData, validAreas) {

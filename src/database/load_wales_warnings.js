@@ -1,0 +1,54 @@
+const { createWarningRepository } = require("./repositories/warning");
+const { createAreaRepository } = require("./repositories/area");
+const { cleanString } = require("./utils/string_cleaner");
+
+function loadWalesFloodWarnings(db, warningData) {
+    const warningRepo = createWarningRepository(db);
+
+    const warnings = prepareWarningData(warningData);
+
+    warningRepo.insertMany(warnings);
+    console.log(`Inserted ${warnings.length} warning(s) into the database.`);
+}
+
+function prepareWarningData(warningData) {
+    const warnings = [];
+    const errors = [];
+
+    for (let i = 0; i < warningData.length; i++) {
+        const item = warningData[i];
+        try {
+            const areaId = cleanString(item.properties["FWACODE"]);
+            const longitude = parseFloat(item.geometry["coordinates"][0]);
+            const latitude = parseFloat(item.geometry["coordinates"][1]);
+            const severity = cleanString(item.properties["SEVERITYVALUE"]);
+
+            warnings.push({
+                area_id: areaId,
+                longitude: longitude,
+                latitude: latitude,
+                severity: severity
+            });
+
+            areas.push({
+                fwd_code: areaId,
+                longitude: longitude,
+                latitude: latitude
+            });
+        } catch (error) {
+            errors.push({ item, error: error.message });
+        }
+    }
+
+    if (errors.length > 0) {
+        console.warn(`Warning: ${errors.length} warning entries were skipped due to errors.`);
+        // print an error: message list
+        errors.forEach((err, index) => {
+            console.warn(`Error ${index + 1}: ${err.error} - Data: ${JSON.stringify(err.item)}`);
+        });
+    }
+
+    return warnings;
+}
+
+module.exports = { loadWalesFloodWarnings };

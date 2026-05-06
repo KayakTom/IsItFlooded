@@ -12,7 +12,7 @@ async function handleLogin(event) {
         body: JSON.stringify({ email, password })
     });
 
-    const result = await response;
+    const result = await response.json();
     console.log(result);
 
     if (result.success) {
@@ -21,5 +21,5 @@ async function handleLogin(event) {
         return;
     }
 
-    alert(response.message);
+    alert(result.message);
 }

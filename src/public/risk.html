@@ -21,10 +21,12 @@
         <div class="container">
             <div class="tabs">
                 <input id="preparation" type="radio" name="slider" checked>
+                <input id="during" type="radio" name="slider">
                 <input id="recovery" type="radio" name="slider">
 
                 <div class="buttons">
                         <label for="preparation"></label>
+                        <label for="during"></label>
                         <label for="recovery"></label>
                 </div>
 
@@ -33,7 +35,38 @@
                         <div class="contentBox">
                             <h2>Preparation</h2>
                             <p>How to prepare</p>
-                            <button>Learn more</button>
+                            <ul class="bulletpoints">
+                                <li>Turn off gas, electricity and water supplies if it is safe to do so</li>
+                                <li>Do not turn an electrical switch if standing in water</li>
+                                <li>Move to higher ground i.e. upstairs</li>
+                                <li>Use flood protection products i.e. flood barriers or air brick covers</li>
+                                <li>Keep up to date with emergency services and your local council and follow their advice e.g. being asked to evacuate</li>
+                                <li><b class="boldCall" onmouseover="popup(event, 'advisor')" onmouseout="popout('advisor')">Call a flood line advisor</b> or 999 if you or someone else is in danger</li>
+                            </ul>
+                            <div class="popup" id="advisor">
+                                <p>NUMBERS: <br>Telephone: 0345 988 1188<br>Textphone: 0345 602 6340</p>
+                            </div>
+                            <button onclick="beforeFlood()">Learn more</button>
+                        </div>
+                    </div>
+                    
+                    <div class="box during">
+                        <div class="contentBox">
+                            <h2>During</h2>
+                            <p>What to do during a flood</p>
+                            <ul class="bulletpoints"> <!--local Environment Agency office, your water company or local highway authorities-->
+                                <li>Contact your water company if a sewer is overflowing</li>
+                                <li>Check with an <b class="boldCall" onmouseover="popup(event, 'authority')" onmouseout="popout('authority')">authority</b> if you need a permit to pump water out of a property</li>
+                                <li>Ask you local fire brigade for help pumping out water</li>
+                                <li>Avoid direct contact with flood water - it may be contaminated</li>
+                                <li>Beware flood water: electricity may be leaking into it from faulty wiring</li>
+                                <li>Stay on high ground until the emergency services arrive</li>
+                                <li>Keep up to date with flooding updates from the media if possible</li>
+                            </ul>
+                            <div class="popup" id="authority">
+                                <p>The authority could be a local Environment Agency office, your water company or local highway authorities</p>
+                            </div>
+                            <button onclick="duringFlood()">Learn more</button>
                         </div>
                     </div>
 
@@ -41,12 +74,21 @@
                         <div class="contentBox">
                             <h2>Recovery</h2>
                             <p>How to recover</p>
-                            <button>Learn more</button>
+                            <ul class="bulletpoints">
+                                <li>Check with emergency services to see if its safe to return home</li>
+                                <li>Do not turn on water, gas or electrical services</li>
+                                <li>Check your utilities providers to check if it is safe to turn them back on</li>
+                                <li>Stay away from floodwater, it may be contaminated and can lift/propel heavy objects</li>
+                                <li>Contact insurers for damaged property e.g. cars or landlords if renting</li>
+                                <li>Contact local authority, shelters or charities for emergency accomodation</li>
+                            </ul>
+                            <button onclick="afterFlood()">Learn more</button>
                         </div>
                     </div>
 
                 </div>
             </div>
         </div>
+        <script src="JS/risk.js"></script>
     </body>
 </html>

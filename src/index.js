@@ -103,6 +103,7 @@ async function extractFloodData(db){
 
     const warnings = await createWarningRepository(db).getAll();
     const areas = await createAreaRepository(db).getAll();
+    const date = new Date();
 
     // Loops through and compares the warning and flood area IDs and if there is ones that are the same, it places the data in the format for the data variable
     // Not all flood warnings are acquired as not all have an area data, therefore need to figure out how to get those longs and lats that don't have area data
@@ -111,26 +112,16 @@ async function extractFloodData(db){
             if (warnings[i].flood_area_id == areas[j].fwd_code){
                 let data = {
                     id: warnings[i].flood_area_id,
+                    area: areas[j].area_name,
                     longitude: areas[j].longitude,
                     latitude: areas[j].latitude,
                     severity: warnings[i].severity,
+                    time: "Date: " + date.getDate() + "/"+ (date.getMonth()+1) + "/" + date.getFullYear() + " Time: " + date.getHours() + ":" + date.getMinutes() + ":" + date.getSeconds(),
                 }
                 floodData.push(data);
             }
         }
     }
-
-    // Organises the wales flood warning data into the dictionary's elements
-    // Adds the dictionary instance into the array of flood data
-    // for (let i = 0; i < walesData.length; i++){
-    //     let data = {
-    //         id: walesData[i].properties["FWACODE"],
-    //         longitude: walesData[i].geometry["coordinates"][0],
-    //         latitude: walesData[i].geometry["coordinates"][1],
-    //         severity: walesData[i].properties["SEVERITYVALUE"]
-    //     }
-    //     floodData.push(data);
-    // }
 
     return floodData;
 }

@@ -32,6 +32,7 @@ async function createSchema(db) {
     await db.promise().query(`
         CREATE TABLE IF NOT EXISTS area (
             fwd_code VARCHAR(255) PRIMARY KEY,
+            area_name VARCHAR(255),
             latitude FLOAT NOT NULL,
             longitude FLOAT NOT NULL
         )

@@ -27,6 +27,7 @@ function prepareAreaData(areaData) {
 
             areas.push({
                 fwd_code: cleanString(item.fwdCode),
+                area_name: cleanString(item.county),
                 latitude: parseFloat(item.lat),
                 longitude: parseFloat(item.long)
             });

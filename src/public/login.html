@@ -1,39 +1,39 @@
 <html>
-<head>
-    <meta charset='utf-8'>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <script src="https://cdn.socket.io/4.8.1/socket.io.min.js" integrity="sha384-mkQ3/7FUtcGyoppY6bz/PORYoGqOl7/aSUMn2ymDOJcapfS6PHqxhRTMh1RR0Q6+" crossorigin="anonymous"></script>
-    <title>IIFLoginPage</title>
+    <head>
+        <meta charset='utf-8'>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <script src="https://cdn.socket.io/4.8.1/socket.io.min.js" integrity="sha384-mkQ3/7FUtcGyoppY6bz/PORYoGqOl7/aSUMn2ymDOJcapfS6PHqxhRTMh1RR0Q6+" crossorigin="anonymous"></script>
+        <title>IIFLoginPage</title>
 
-    <link rel="stylesheet" href="CSS/mainstyle.css">
-</head>
+        <link rel="stylesheet" href="CSS/mainstyle.css">
+    </head>
 
-<body>
-    <div class="header">
-        <img src="Images/logo.png" class="logo">
-    </div>
+    <body>
+        <div class="header">
+            <img src="Images/logo.png" class="logo">
+        </div>
 
-    <div class="container login">
-        
-        <form id="loginForm" class="login" onsubmit="return handleLogin(event)">
-    <label><b>Email</b></label>
-    <input id="email" type="email" placeholder="Enter your email" required>
+        <div class="container login">
+            
+            <form id="loginForm" class="login" onsubmit="return handleLogin(event)">
+                <label><b>Email</b></label>
+                <input id="email" type="email" placeholder="Enter your email" required>
 
-    <label><b>Password</b></label>
-    <input id="password" type="password" placeholder="Enter your password" required>
+                <label><b>Password</b></label>
+                <input id="password" type="password" placeholder="Enter your password" required>
 
-    <span>Forgot <a href="#">password?</a></span>
+                <span><a href="#">Forgot password?</a></span>
 
-    <button class="buttn" type="submit">Login</button><br>
-        </form>
+                <button class="buttn" type="submit">Login</button><br>
+            </form>
 
-        <button class="cont" onclick="toMain()">Continue without logging in</button>
+            <button class="cont" onclick="toMain()">Continue without logging in</button>
 
-        <p style="text-align:center; margin-top:10px;">
-            Don’t have an account? <a href="register.html">Register</a>
-        </p>
-    </div>
-
-    <script src="JS/login.js"></script>
-</body>
+            <p style="text-align:center; margin-top:10px;">
+                Don’t have an account? <a href="register.html">Register</a>
+            </p>
+        </div>
+        <script src="JS/socket.js"></script>
+        <script src="JS/login.js"></script>
+    </body>
 </html>

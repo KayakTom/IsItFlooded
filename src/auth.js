@@ -1,30 +1,53 @@
+// Initialise the authentication system
+const bcrypt = require("bcrypt");
+const nodemailer = require("nodemailer");
+
 // Insert a new user into the database
-export async function insertNewUser(db, userData){
-    const sql = "INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, ?)"
-    await db.promise().query(sql, userData, (err) => {
-        if (err) {
-            return res.json({success: false, message: "Email already exists"});
-        }
-        else{
-            res.json({success: true});
-        }
-    });
+function insertNewUser(db){
+    return async function (req, res) {
+        const {name, email, password} = req.body;
+        const hashedPassword = await bcrypt.hash(password, 10);
+        const data = [name, email, hashedPassword, "user"];
+
+        const sql = "INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, ?)"
+        db.query(sql, data, (err) => {
+            if (err) {
+                return function(req, res) {
+                    res.json({success: false, message: "Email already exists"});
+                }
+            }
+            else{
+                res.json({success: true});
+            }
+        });
+    }
 }
 
 // Check if a user already exists
-export async function checkUserExistence(email, db){
-    const sql = "SELECT * FROM users WHERE email = ?"
+function checkUserExistence(db){
+    return async function (req, res) {
+        const {email, password} = req.body;
 
-    await db.promise().query(sql, [email], async (err, results) => {
-        if (err || results.length === 0){
-            return res.json({success: false, message: "Invalid email or password"});
-        }
+        const sql = "SELECT * FROM users WHERE email = ?"
 
-        const user = results[0];
-        const match = await bcrypt.compare(password, user.password);
+        db.query(sql, [email], async (err, results) => {
+            if (err || results.length === 0){
+                res.json({success: false, message: "Invalid email or password"});
+            }
 
-        if(!match){
-            return res.json({success: false, message: "Invalid email or password"});
-        }
-    })
+            else{
+                const user = results[0];
+                const match = await bcrypt.compare(password, user.password);
+                
+                if(!match){
+                    res.json({success: false, message: "Invalid email or password"});
+                }
+                else{
+                    res.json({success: true, message: "Valid email or password"});
+                }
+            }
+        })
+    }
 }
+
+module.exports = {checkUserExistence, insertNewUser}

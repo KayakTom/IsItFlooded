@@ -3,7 +3,7 @@ let connections = [];
 // Acquires the respective nodeJS packages
 const API = require("./api.js");
 const DB = require("./init_db.js");
-const AUTH = require("./auth.js");
+const {insertNewUser, checkUserExistence} = require("./auth");
 
 const path = require("path");
 const express = require("express");
@@ -36,10 +36,6 @@ let databaseConnection = mysql.createConnection({
     database: "isitflooded"
 });
 
-// Initialise the authentication system
-const bcrypt = require("bcrypt");
-const nodemailer = require("nodemailer");
-
 // Connects the frontend "public" folder to the backend server
 app.use(express.static(path.join(__dirname, "public")));
 
@@ -62,20 +58,9 @@ databaseConnection.connect(function (err){
 database(databaseConnection);
 
 // Applies the POST requests for the frontend specific pages
-app.post("/register", async (req, res) => {
-    const {name, email, password} = req.body;
-    const hashedPassword = await bcrypt.hash(password, 10);
-    const data = [name, email, hashedPassword, "user"];
-    
-    AUTH.insertNewUser(databaseConnection, data);
-});
+app.post("/register", insertNewUser(databaseConnection));
 
-app.post("/login", (req, res) => {
-    console.log(req.body);
-    const {email, password} = req.body;
-
-    AUTH.checkUserExistence(email, databaseConnection);
-});
+app.post("/login", checkUserExistence(databaseConnection));
 
 // Callback function for if a client is connected
 io.on("connection", connected);

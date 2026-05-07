@@ -4,14 +4,18 @@ const { cleanString } = require("./utils/string_cleaner");
 
 function loadWalesFloodWarnings(db, warningData) {
     const warningRepo = createWarningRepository(db);
+    const areaRepo = createAreaRepository(db);
 
-    const warnings = prepareWarningData(warningData);
+    const { areas, warnings } = prepareWarningData(warningData);
 
+    areaRepo.insertMany(areas);
     warningRepo.insertMany(warnings);
+    console.log(`Inserted ${areas.length} areas into the database.`);
     console.log(`Inserted ${warnings.length} warning(s) into the database.`);
 }
 
 function prepareWarningData(warningData) {
+    const areas = [];
     const warnings = [];
     const errors = [];
 
@@ -23,15 +27,15 @@ function prepareWarningData(warningData) {
             const latitude = parseFloat(item.geometry["coordinates"][1]);
             const severity = cleanString(item.properties["SEVERITYVALUE"]);
 
-            warnings.push({
-                flood_area_id: areaId,
-                severity: severity
-            });
-
             areas.push({
                 fwd_code: areaId,
                 longitude: longitude,
                 latitude: latitude
+            });
+
+            warnings.push({
+                flood_area_id: areaId,
+                severity: severity
             });
         } catch (error) {
             errors.push({ item, error: error.message });
@@ -39,14 +43,14 @@ function prepareWarningData(warningData) {
     }
 
     if (errors.length > 0) {
-        console.warn(`Warning: ${errors.length} warning entries were skipped due to errors.`);
+        console.warn(`Warning: ${errors.length} entries were skipped due to errors.`);
         // print an error: message list
         errors.forEach((err, index) => {
             console.warn(`Error ${index + 1}: ${err.error} - Data: ${JSON.stringify(err.item)}`);
         });
     }
 
-    return warnings;
+    return { areas, warnings };
 }
 
 module.exports = { loadWalesFloodWarnings };

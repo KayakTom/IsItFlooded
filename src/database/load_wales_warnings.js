@@ -23,12 +23,14 @@ function prepareWarningData(warningData) {
         const item = warningData[i];
         try {
             const areaId = cleanString(item.properties["FWACODE"]);
+            const areaName = cleanString(item.properties["AREA"]);
             const longitude = parseFloat(item.geometry["coordinates"][0]);
             const latitude = parseFloat(item.geometry["coordinates"][1]);
             const severity = cleanString(item.properties["SEVERITYVALUE"]);
 
             areas.push({
                 fwd_code: areaId,
+                area_name: areaName,
                 longitude: longitude,
                 latitude: latitude
             });

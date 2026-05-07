@@ -24,9 +24,7 @@ function prepareWarningData(warningData) {
             const severity = cleanString(item.properties["SEVERITYVALUE"]);
 
             warnings.push({
-                area_id: areaId,
-                longitude: longitude,
-                latitude: latitude,
+                flood_area_id: areaId,
                 severity: severity
             });
 

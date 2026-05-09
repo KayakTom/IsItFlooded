@@ -4,6 +4,12 @@
 // number of datapoints
 // each warning into a variable with named attributes
 
+async function dropDatabases(db){
+    await db.promise().query(`
+       DROP TABLES IF EXISTS station, measure, area, warning  
+    `);
+}
+
 async function createSchema(db) {
     await db.promise().query(`
         CREATE TABLE IF NOT EXISTS station (
@@ -48,4 +54,4 @@ async function createSchema(db) {
     `);
 }
 
-module.exports = { createSchema };
+module.exports = { createSchema, dropDatabases };

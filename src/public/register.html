@@ -1,0 +1,36 @@
+<html>
+<head>
+    <meta charset='utf-8'>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>IIF Registration</title>
+
+    <link rel="stylesheet" href="CSS/mainstyle.css">
+</head>
+
+<body>
+    <div class="header">
+        <img src="Images/logo.png" class="logo">
+    </div>
+
+    <div class="container login">
+        <form id="registerForm" class="login" onsubmit="return handleRegister(event)">
+    <label><b>Full Name</b></label>
+    <input id="name" type="text" placeholder="Enter your name" required>
+
+    <label><b>Email</b></label>
+    <input id="email" type="email" placeholder="Enter your email" required>
+
+    <label><b>Password</b></label>
+    <input id="password" type="password" placeholder="Create a password" required>
+
+    <button class="buttn" type="submit">Create Account</button>
+</form>
+
+        <p style="text-align:center; margin-top:10px;">
+            Already have an account? <a href="login.html">Login</a>
+        </p>
+    </div>
+
+    <script src="JS/register.js"></script>
+</body>
+</html>

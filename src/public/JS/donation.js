@@ -42,3 +42,25 @@ window.onclick = function(event) {
         modalC[0].style.display = "none";
     }
 }
+
+function changeCol(){
+    const el = document.getElementById("bod");
+    if(el.classList.contains("bodColour1")){
+        el.classList.replace("bodColour1", "bodColour2");
+    } else {el.classList.replace("bodColour2", "bodColour1");}
+
+    const el1 = document.getElementById("res");
+    if(el1.classList.contains("Res1")){
+        el1.classList.replace("Res1", "Res2");
+    } else {el1.classList.replace("Res2", "Res1");}
+
+    const el2 = document.getElementById("cross");
+    if(el2.classList.contains("Cross1")){
+        el2.classList.replace("Cross1", "Cross2");
+    } else {el2.classList.replace("Cross2", "Cross1");}
+
+    const el3 = document.getElementById("caf");
+    if(el3.classList.contains("Caf1")){
+        el3.classList.replace("Caf1", "Caf2");
+    } else {el3.classList.replace("Caf2", "Caf1");}
+}

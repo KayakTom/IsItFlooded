@@ -1,13 +1,20 @@
-body { margin: 0; padding: 0; height: 100%; background: linear-gradient(180deg, #67bed9, #002e59); 
-    background-attachment: fixed;
-    overflow: auto;
-}
+.bodColour1 {background: linear-gradient(180deg, #67bed9, #002e59); background-attachment: fixed;}
+.bodColour2 {background: linear-gradient(180deg, #20b1ab, #ff7473); background-attachment: fixed;}
+body { margin: 0; padding: 0; height: 100%; overflow: auto; }
 
 .header {
     padding: 30px;
     top: 0; left: 0; width: 100%;
     display: flex;
     justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+}
+.loginheader {
+    padding: 30px;
+    top: 0; left: 0; width: 100%;
+    display: flex;
+    justify-content: space-evenly;
     align-items: center;
     z-index: 100;
 }
@@ -45,15 +52,24 @@ body { margin: 0; padding: 0; height: 100%; background: linear-gradient(180deg, 
 
 h1{
     text-align: center; color: #053963;
-    background-color: #e7f9ff;
     transition: 0.5s;
 } h1:hover{color: #e7f9ff; background-color: #053963;}
+.headbg1 {background-color: #e7f9ff;}
+.headbg2 {background: linear-gradient(90deg, #ffae43, #ffee00); border: 1px #000 solid;}
 
 #map {
     margin: auto;
     min-height: 75%;
     max-width: 75%;
 }
+
+.cc {
+    font-size: 1.3em; 
+    padding: 10px 15px;
+    border: none; border-radius: 30px;
+    background-color: #fff;
+    color: #000; transition: 0.5s;
+} .cc:hover { background-color: #000; color: #fff;}
 
 .login{
     display: flex;

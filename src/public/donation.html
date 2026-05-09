@@ -7,9 +7,10 @@
         <title>Flood Risk Management</title>
         <link rel="stylesheet" href="CSS/donationstyle.css">
     </head>
-    <body>
+    <body class="bodColour1" id="bod">
         <div class="header">
             <img src="Images/logo.png" class="logo"></img>
+            <button class="cc" onclick="changeCol()">CHANGE COLOURS</button>
             <ul class="navigation">
                 <li><a href="main.html">Home</a></li>
                 <li><a href="map.html">Map</a></li>
@@ -17,7 +18,8 @@
                 <li><a href="risk.html">Flood Risk Management</a></li>
             </ul>
         </div>
-        <div class="donation Res">
+        <div id="google_translate_element"></div>
+        <div class="donation Res1" id="res">
             <div class="icons">
                 <img src="Images/rescue_uk.png" class="image" onclick="go_rescue()"></img>
                 <button class="donorInfo" onclick="open_modal('rescue')">Go Donate</a></button>
@@ -40,7 +42,7 @@
                     pregnant women who recieved nutrition support.</p>
             </div>
         </div>
-        <div class="donation Cross">
+        <div class="donation Cross1" id="cross">
             <div class="text">
                 <h1>British Red Cross</h2>
                 <p>The British Red Cross is a humanitarian support group who have responded to<br>
@@ -62,7 +64,7 @@
                 <button class="donorInfo" onclick="go_redcross()">Go Donate</a></button>
             </div>
         </div>
-        <div class="donation Caf">
+        <div class="donation Caf1" id="caf">
             <div class="icons">
                 <img src="Images/cafod.jpg" class="image" onclick="go_cafod()"></img>
                 <button class="donorInfo" onclick="open_modal('cafod')">Go Donate</a></button>
@@ -87,16 +89,22 @@
 
         <div id="modal" class="modalA"> <!--rescue-->
             <a class="close" onclick="close_modal()">&times;</a>
-            <iframe Permissions-Policy: "geolocation=*" src="https://help.rescue-uk.org/donate-pmx?ms=gs_pmax_fy25_gen_unres_ukmk_feb&initialms=gs_pmax_fy25_gen_unres_ukmk_feb&utm_campaign=fy25_gen_unres&utm_content=performancemax&gad_source=1&gad_campaignid=22150306691&gclid=EAIaIQobChMIz6KEneeDkwMVbZBQBh1jDSPcEAAYAiAAEgJInPD_BwE"></iframe>
+            <iframe id="ifr" Permissions-Policy: "geolocation=*" src="https://help.rescue-uk.org/donate-pmx?ms=gs_pmax_fy25_gen_unres_ukmk_feb&initialms=gs_pmax_fy25_gen_unres_ukmk_feb&utm_campaign=fy25_gen_unres&utm_content=performancemax&gad_source=1&gad_campaignid=22150306691&gclid=EAIaIQobChMIz6KEneeDkwMVbZBQBh1jDSPcEAAYAiAAEgJInPD_BwE"></iframe>
         </div>
         <div id="modal" class="modalB">  <!--redcross-->
             <a class="close" onclick="close_modal()">&times;</a>
-            <iframe Permissions-Policy: "geolocation=*" src="https://donate.redcross.org.uk/appeal/disaster-fund"></iframe>
+            <iframe id="ifr" Permissions-Policy: "geolocation=*" src="https://donate.redcross.org.uk/appeal/disaster-fund"></iframe>
         </div>
         <div id="modal" class="modalC">  <!--cafod-->
             <a class="close" onclick="close_modal()">&times;</a>
-            <iframe Permissions-Policy: "geolocation=*" src="https://cafod.org.uk/give/donate-to-emergencies?form=emergencyresponsefund"></iframe>
+            <iframe id="ifr" Permissions-Policy: "geolocation=*" src="https://cafod.org.uk/give/donate-to-emergencies?form=emergencyresponsefund"></iframe>
         </div>
         <script src="JS/donation.js"></script>
+        <script type="text/javascript">
+            function googleTranslateElementInit() {
+                new google.translate.TranslateElement({pageLanguage: 'en'}, 'google_translate_element');
+            }
+        </script>
+        <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script> 
     </body>
 </html>

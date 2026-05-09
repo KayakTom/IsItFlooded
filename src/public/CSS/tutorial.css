@@ -1,4 +1,6 @@
-body { margin: 0; padding: 0; height: 100%; background: linear-gradient(180deg, #67bed9, #002e59); background-attachment: fixed;}
+.bodColour1 {background: linear-gradient(180deg, #67bed9, #002e59); background-attachment: fixed;}
+.bodColour2 {background: linear-gradient(180deg, #20b1ab, #ff7473); background-attachment: fixed;}
+body { margin: 0; padding: 0; height: 100%;}
 
 .header {
     padding: 30px;
@@ -38,22 +40,28 @@ body { margin: 0; padding: 0; height: 100%; background: linear-gradient(180deg, 
 .navigation li a:hover{
     padding: 10px 20px;
     background-color: #053963;
-    color: #e7f9ff;;
+    color: #e7f9ff;
 }
+
+.cc {
+    font-size: 1.3em; 
+    padding: 10px 15px;
+    border: none; border-radius: 30px;
+    background-color: #fff;
+    color: #000; transition: 0.5s;
+} .cc:hover { background-color: #000; color: #fff;}
 
 h1{
     text-align: center; color: #053963;
-    background-color: #e7f9ff;
 } 
+.headbg1 {background-color: #e7f9ff;}
+.headbg2 {background: linear-gradient(90deg, #ffae43, #ffee00); border: 1px #000 solid;}
 .subhead {
-    text-align: center; color: #053963;
-    background-color: #e7f9ff; font-size: 1.5em;
+    text-align: center; color: #053963; font-size: 1.5em;
 }  h2 a { color: #053963; text-decoration: none; transition: 0.5s;}
 h2 a:hover { color: purple; }
 
-h2 {
-    text-align: center; color: #e7f9ff;
-}
+h2 { text-align: center; }
 
 .gallery {
     width: 70%;
@@ -72,5 +80,5 @@ h2 {
 .description {
     padding: 30px;
     text-align: center;
-    color: #e7f9ff;
-}
+} .desCol1 { color: #e7f9ff;}
+.desCol2 { color: #00102e;}

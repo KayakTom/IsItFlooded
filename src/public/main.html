@@ -10,9 +10,10 @@
         <title>IsItFlooding</title>
         <link rel="stylesheet" href="CSS/mainstyle.css">
     </head>
-    <body>
+    <body class="bodColour1" id="bod">
         <div class="header">
             <img src="Images/logo.png" class="logo"></img>
+            <button class="cc" onclick="changeCol()">CHANGE COLOURS</button>
             <ul class="navigation">
                 <li><a href="#" class="active">Home</a></li>
                 <li><a href="map.html">Map</a></li>
@@ -20,9 +21,17 @@
                 <li><a href="risk.html">Flood Risk Management</a></li>
             </ul>
         </div>
-        <h1 onclick="tutopage()">How to use?</h1>
+        <h1 onclick="tutopage()" class="headbg1" id="how">How to use?</h1>
+        <div id="google_translate_element"></div>
         <div id="map"></div>
         <script src="JS/mapscript.js"></script>
         <script src="JS/script.js"></script>
+
+        <script type="text/javascript">
+            function googleTranslateElementInit() {
+                new google.translate.TranslateElement({pageLanguage: 'en'}, 'google_translate_element');
+            }
+        </script>
+        <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script> 
     </body>
 </html>

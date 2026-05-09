@@ -299,7 +299,9 @@ function changePositron(){
 
     document.getElementById("satellite").style.backgroundColor = "white";
     document.getElementById("satellite").style.color = "black";
-    map.setStyle(`https://tiles.openfreemap.org/styles/positron`)
+    map.setStyle(`https://tiles.openfreemap.org/styles/positron`);
+
+    document.getElementById("openoptions").style.color = "black";
 }
 function changeBright(){
     document.getElementById("positron").style.backgroundColor = "white";
@@ -310,7 +312,9 @@ function changeBright(){
 
     document.getElementById("satellite").style.backgroundColor = "white";
     document.getElementById("satellite").style.color = "black";
-    map.setStyle(`https://tiles.openfreemap.org/styles/bright`)
+    map.setStyle(`https://tiles.openfreemap.org/styles/bright`);
+
+    document.getElementById("openoptions").style.color = "black";
 }
 function changeSat(){
     document.getElementById("positron").style.backgroundColor = "white";
@@ -321,7 +325,9 @@ function changeSat(){
 
     document.getElementById("satellite").style.backgroundColor = "blue";
     document.getElementById("satellite").style.color = "white";
-    map.setStyle(satelliteStyle)
+    map.setStyle(satelliteStyle);
+
+    document.getElementById("openoptions").style.color = "white";
 }
 
 function toggleMarkers(sev){
@@ -421,4 +427,17 @@ function filterDrops(){
 
 function tutopage(){
     location.href = "tuto.html"
+}
+
+function changeCol(){
+    const el = document.getElementById("bod");
+    if(el.classList.contains("bodColour1")){
+        el.classList.replace("bodColour1", "bodColour2");
+    } else {el.classList.replace("bodColour2", "bodColour1");}
+
+    const el1 = document.getElementById("how");
+    if(el1.classList.contains("headbg1")){
+        el1.classList.replace("headbg1", "headbg2");
+    } else {el1.classList.replace("headbg2", "headbg1");}
+
 }

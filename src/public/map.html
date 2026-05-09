@@ -18,6 +18,7 @@
     <a class="close" onclick="closeOp()">&times;</a>
     <br>
     <span class="backbg" onclick="backToMain()"><b>Home</b></span>
+    <div id="google_translate_element"></div>
     <label><b>Appearance</b></label>
     <button id="bright" onclick="changeBright()">Bright</button>
     <button id="positron" onclick="changePositron()">Positron</button>
@@ -39,8 +40,14 @@
   
   <span id="openoptions" class="open" onclick="openOp()">&#9776;</span>
   <div id="map" onclick="setdropdown('none')"></div>
-<script src="JS/cities.js"></script>
-<script src="JS/mapscript.js"></script>
-<script src="JS/script.js"></script>
+  <script src="JS/cities.js"></script>
+  <script src="JS/mapscript.js"></script>
+  <script src="JS/script.js"></script>
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({pageLanguage: 'en'}, 'google_translate_element');
+    }
+  </script>
+  <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script> 
 </body>
 </html>

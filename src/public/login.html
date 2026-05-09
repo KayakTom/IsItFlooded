@@ -9,9 +9,11 @@
         <title>IIFLoginPage</title>
         <link rel="stylesheet" href="CSS/mainstyle.css">
     </head>
-    <body>
-        <div class="header">
+    <body class="bodColour1" id="bod">
+        <div class="loginheader">
             <img src="Images/logo.png" class="logo"></img>
+            <button class="cc" onclick="changeCol()">CHANGE COLOURS</button>
+            <div id="google_translate_element"></div>
         </div>
         <div class="container login">
             <form class="login">
@@ -25,5 +27,11 @@
             <button class="cont" onclick="toMain()">Continue without logging in</button>
         </div>
         <script src="JS/login.js"></script>
+        <script type="text/javascript">
+            function googleTranslateElementInit() {
+                new google.translate.TranslateElement({pageLanguage: 'en'}, 'google_translate_element');
+            }
+        </script>
+        <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script> 
     </body>
 </html>

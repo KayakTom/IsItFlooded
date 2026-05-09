@@ -10,23 +10,25 @@
         <title>IsItFlooding</title>
         <link rel="stylesheet" href="CSS/tutorial.css">
     </head>
-    <body>
+    <body class="bodColour1" id="bod">
         <div class="header">
             <img src="Images/logo.png" class="logo"></img>
+            <button class="cc" onclick="changeCol()">CHANGE COLOURS</button>
+            <div id="google_translate_element"></div>
             <ul class="navigation">
                 <li><a href="main.html">Home</a></li>
                 <li><a href="#" class="active">How to use</a></li>
             </ul>
         </div>
-        <h1>How to use?</h1>
-        <h2 class="subhead">Click for content:<br>
+        <h1 class="headbg1" id="how">How to use?</h1>
+        <h2 class="headbg1 subhead" id="click">Click for content:<br>
             <a href="#nav">Navigation</a> |
             <a href="#mapcon">Map Controls</a> |
             <a href="#mapop">Map Options</a> |
             <a href="#don">Donations</a> |
             <a href="#fr">Flood Risks</a></h2>
         
-        <div class="description" id="nav">
+        <div class="description desCol1" id="nav">
             <h2>1. Navigation</h2>
             <div class="gallery">
                 <img src="Images/tutorial/screen_nav.png" alt="navigation">
@@ -36,7 +38,7 @@
             </p>
         </div>
         
-        <div class="description" id="mapcon">
+        <div class="description desCol1" id="mapcon">
             <h2>2. Map Controls</h2>
             <div class="gallery">
                 <img src="Images/tutorial/screen_search.png" alt="search bar">
@@ -44,7 +46,7 @@
             <p>Type into the search bar on the map page or click on a dropdown suggestion to visit a location.</p>
         </div>
         
-        <div class="description" id="mapop">
+        <div class="description desCol1" id="mapop">
             <h2>3. Map Options</h2>
             <div class="gallery">
                 <img src="Images/tutorial/screen_open.png" alt="open">
@@ -61,7 +63,7 @@
             <p>Click on 1 of the three options to change the style of the map.</p>
         </div>
         
-        <div class="description" id="don">
+        <div class="description desCol1" id="don">
             <h2>4. Donations</h2>
             <div class="gallery">
                 <img src="Images/tutorial/screen_don.png" alt="donation screen">
@@ -70,7 +72,7 @@
                 of the charity or donate to them by clicking their logo or "Donate".</p>
         </div>
         
-        <div class="description" id="fr">
+        <div class="description desCol1" id="fr">
             <h2>5. Flood Risks</h2>
             <div class="gallery">
                 <img src="Images/tutorial/screen_risk.png" alt="risk screen">
@@ -82,5 +84,12 @@
             </p>
         </div>
         <script src="JS/script.js"></script>
+        <script src="JS/tuto.js"></script>
+        <script type="text/javascript">
+            function googleTranslateElementInit() {
+                new google.translate.TranslateElement({pageLanguage: 'en'}, 'google_translate_element');
+            }
+        </script>
+        <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script> 
     </body>
 </html>

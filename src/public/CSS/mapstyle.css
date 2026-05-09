@@ -53,7 +53,7 @@ html, body, #map { height: 100%; }
 .close {
     color: #ffffff;
     position: absolute;
-    top: 0;
+    top: 2%;
     right: 25px;
     font-size: 50px;
     margin: auto;

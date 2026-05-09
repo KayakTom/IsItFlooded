@@ -1,6 +1,6 @@
 'use strict';
 
-const { createSchema }  = require('./database/schema');
+const { createSchema, dropDatabases }  = require('./database/schema');
 const { loadStations }  = require('./database/load_stations');
 const { loadMeasures }  = require('./database/load_measures');
 const { loadAreas }     = require('./database/load_areas');
@@ -11,7 +11,9 @@ const { createWarningRepository } = require('./database/repositories/warning');
 const { createAreaRepository } = require('./database/repositories/area');
 
 async function main(db, api) {
-    console.log("Initialising database...");
+    console.log("Dropping preexisting tables...");
+    dropDatabases(db);
+    console.log("Creating new tables...");
     createSchema(db);
 
     console.log("Loading station and measure data...");

@@ -20,3 +20,10 @@ async function handleRegister(event) {
         alert(result.message);
     }
 }
+
+function changeCol(){
+    const el = document.getElementById("bod");
+    if(el.classList.contains("bodColour1")){
+        el.classList.replace("bodColour1", "bodColour2");
+    } else {el.classList.replace("bodColour2", "bodColour1");}
+}

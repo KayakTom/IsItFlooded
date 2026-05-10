@@ -10,6 +10,7 @@
     <body>
         <div class="header">
             <img src="Images/logo.png" class="logo"></img>
+            <button class="cc" onclick="changeCol()">CHANGE COLOURS</button>
             <ul class="navigation">
                 <li><a href="main.html">Home</a></li>
                 <li><a href="map.html">Map</a></li>
@@ -31,7 +32,7 @@
                 </div>
 
                 <div class="content">
-                    <div class="box prep">
+                    <div class="box1 bg prep">
                         <div class="contentBox">
                             <h2>Preparation</h2>
                             <p>How to prepare</p>
@@ -46,11 +47,12 @@
                             <div class="popup" id="advisor">
                                 <p>NUMBERS: <br>Telephone: 0345 988 1188<br>Textphone: 0345 602 6340</p>
                             </div>
+                            <div id="google_translate_element"></div>
                             <button onclick="beforeFlood()">Learn more</button>
                         </div>
                     </div>
                     
-                    <div class="box during">
+                    <div class="box1 bg during">
                         <div class="contentBox">
                             <h2>During</h2>
                             <p>What to do during a flood</p>
@@ -70,7 +72,7 @@
                         </div>
                     </div>
 
-                    <div class="box reco">
+                    <div class="box1 bg reco">
                         <div class="contentBox">
                             <h2>Recovery</h2>
                             <p>How to recover</p>
@@ -90,5 +92,11 @@
             </div>
         </div>
         <script src="JS/risk.js"></script>
+        <script type="text/javascript">
+            function googleTranslateElementInit() {
+                new google.translate.TranslateElement({pageLanguage: 'en'}, 'google_translate_element');
+            }
+        </script>
+        <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script> 
     </body>
 </html>

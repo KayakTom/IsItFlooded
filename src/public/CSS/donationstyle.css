@@ -1,5 +1,6 @@
-body { margin: 0; padding: 30; height: 100vh; background: linear-gradient(180deg, #67bed9, #002e59);
-    background-attachment: fixed;
+.bodColour1 { background: linear-gradient(180deg, #67bed9, #002e59); background-attachment: fixed;}
+.bodColour2 { background: linear-gradient(180deg, #20b1ab, #ff7473); background-attachment: fixed;}
+body { margin: 0; padding: 30; height: 100vh; 
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -51,7 +52,6 @@ body { margin: 0; padding: 30; height: 100vh; background: linear-gradient(180deg
 
 .donation {
     width: 80%;
-    color: #ffffff;
     border: 2px solid #000000;
     border-radius: 25px;
     box-shadow: 10px 20px #000000;
@@ -61,9 +61,22 @@ body { margin: 0; padding: 30; height: 100vh; background: linear-gradient(180deg
     padding: 30px;
     text-align: center;
 }
-.Res { background: linear-gradient(90deg, #38d1ff, #000000, #e0c600);}
-.Cross { background: linear-gradient(90deg, #dc0000, #000000, #38d1ff);}
-.Caf { background: linear-gradient(90deg, #38d1ff, #000000, #00e000);}
+
+.cc {
+    font-size: 1.3em; 
+    padding: 10px 15px;
+    border: none; border-radius: 30px;
+    background-color: #fff;
+    color: #000; transition: 0.5s;
+} .cc:hover { background-color: #000; color: #fff;}
+
+.Res1 { background: linear-gradient(90deg, #38d1ff, #000000, #e0c600); color: #ffffff;}
+.Cross1 { background: linear-gradient(90deg, #dc0000, #000000, #38d1ff); color: #fff;}
+.Caf1 { background: linear-gradient(90deg, #38d1ff, #000000, #00e000); color: #fff;}
+
+.Res2 { background: linear-gradient(90deg, #ff6b7f, #ffc9c9); color: #000;}
+.Cross2 { background: linear-gradient(90deg, #06ffa2, #0184ff); color: #000}
+.Caf2 { background: linear-gradient(90deg, #f18501, #ffd902); color: #000;}
 .icons {
     display: flex;
     flex-direction: column;
@@ -80,7 +93,7 @@ body { margin: 0; padding: 30; height: 100vh; background: linear-gradient(180deg
     align-items: center; justify-content: center;
     margin: auto;
 }
-button {
+.icons button {
     font-size: 1.2em; text-decoration: none;
     text-transform: uppercase;
     padding: 15px 35px;
@@ -89,7 +102,7 @@ button {
     border: none; border-radius: 40px;
     transition: 0.5s;
 }
-button:hover {background: black; color: white; }
+.icons button:hover {background: black; color: white; }
 
 #modal {
     display: flex;
@@ -115,7 +128,7 @@ button:hover {background: black; color: white; }
     transition: 0.25s;
     z-index: 1000;
 } .close:hover {font-size: 70px;}
-iframe{
+#ifr{
     display: block;
     margin: auto;
     min-width: 700px;

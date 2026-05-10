@@ -26,3 +26,13 @@ function popout(choice){
     let el = document.getElementById(choice);
     el.style.display = "none";
 }
+
+function changeCol(){
+    const els = document.getElementsByClassName("bg");
+    for(i = 0; i < els.length; i++){
+        if(els[i].classList.contains("box1")){
+            els[i].classList.replace("box1", "box2");
+        } else {els[i].classList.replace("box2", "box1");}
+    }
+
+}

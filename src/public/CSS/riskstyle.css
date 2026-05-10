@@ -41,6 +41,14 @@ body { margin: 0; padding: 0; height: 100%;}
     color: #e7f9ff;;
 }
 
+.cc {
+    font-size: 1.3em; 
+    padding: 10px 15px;
+    border: none; border-radius: 30px;
+    background-color: #fff;
+    color: #000; transition: 0.5s;
+} .cc:hover { background-color: #000; color: #fff;}
+
 .container {position:relative; width: 100%; height: 100vh; background: #000000; overflow: hidden;}
 .tabs input {visibility: hidden; display: none;}
 .buttons {
@@ -68,7 +76,8 @@ body { margin: 0; padding: 0; height: 100%;}
 }
 /*change width if another slide is added*/
 .content{position: relative; width: 300vw; display: flex; transition: 0.5s; bottom: 80px;}
-.content .box {
+.content .box1 {
+    color: white;
     position: relative;
     width: 100vw; height: 100vh;
     display: flex;
@@ -77,16 +86,26 @@ body { margin: 0; padding: 0; height: 100%;}
     user-select: none;
     padding: 40px;
 }
+.content .box1:nth-child(1){ background: linear-gradient(180deg, #67bed9, #002e59); }
+.content .box1:nth-child(2){ background: linear-gradient(180deg, #67bed9, #002e59); }
+.content .box1:nth-child(3){ background: linear-gradient(180deg, #67bed9, #002e59); }
 
-.content .box:nth-child(1){
-    background: linear-gradient(180deg, #67bed9, #002e59);
+.content .box2 {
+    color: #00102e;
+    position: relative;
+    width: 100vw; height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    user-select: none;
+    padding: 40px;
 }
-.content .box:nth-child(2){
-    background: linear-gradient(180deg, #67bed9, #002e59);
-}
-.content .box:nth-child(3){
-    background: linear-gradient(180deg, #67bed9, #002e59);
-}
+.content .box2:nth-child(1){ background: linear-gradient(0deg, #20b1ab, #ff7473);  }
+.content .box2:nth-child(2){ background: linear-gradient(0deg, #20b1ab, #ff7473);  }
+.content .box2:nth-child(3){ background: linear-gradient(0deg, #20b1ab, #ff7473); }
+
+
+
 
 .tabs input:nth-child(1):checked ~ .content{
     left: 0;
@@ -97,18 +116,15 @@ body { margin: 0; padding: 0; height: 100%;}
 .tabs input:nth-child(3):checked ~ .content{
     left: -200vw;
 }
-.content .box .contentBox{
+.contentBox{
     display: flex;
     justify-content: center; align-items: center;
     flex-direction: column; gap: 10px;
 }
-/*.content .box .contentBox ion-icon {
-    font-size: 12em; color: #ffffff;
-    --ionicon-stroke-width: 16px;
-}*/
-.content .box .contentBox h2 {font-size: 3em; color: white;}
-.content .box .contentBox p {font-size: 1.4em; color: white; max-width: 700px; text-align: center;}
-.content .box .contentBox button {
+
+.contentBox h2 {font-size: 3em; }
+.contentBox p {font-size: 1.4em; max-width: 700px; text-align: center;}
+.contentBox button {
     font-size: 1.2em; text-decoration: none;
     text-transform: uppercase;
     padding: 15px 35px;
@@ -117,10 +133,10 @@ body { margin: 0; padding: 0; height: 100%;}
     border: none; border-radius: 40px;
     transition: 0.5s;
 }
-.content .box .contentBox button:hover {letter-spacing: 0.5em; }
+.contentBox button:hover {letter-spacing: 0.5em; }
 .bulletpoints li {
     font-size: 1.1em; 
-    color: white; 
+ 
     margin: 15;}
 .boldCall {
     color: pink;
@@ -147,6 +163,6 @@ body { margin: 0; padding: 0; height: 100%;}
 }
 .popup p{
     color: #ffffff;
-    font-size: 0.5em;
+    font-size: 1.2em;
 }
 

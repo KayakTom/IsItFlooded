@@ -1,5 +1,12 @@
 function toMain(){
-    location.href = "main.html"
+    location.href = "tuto.html"
+}
+
+function changeCol(){
+    const el = document.getElementById("bod");
+    if(el.classList.contains("bodColour1")){
+        el.classList.replace("bodColour1", "bodColour2");
+    } else {el.classList.replace("bodColour2", "bodColour1");}
 }
 
 async function handleLogin(event) {
